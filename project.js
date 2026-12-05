@@ -37,7 +37,8 @@ const projects = {
       "slideshow/onrblock.png",
       "slideshow/skibidisigma.png",
       "slideshow/chillivideo.png",
-      "slideshow/pantthumbnails.png"
+      "slideshow/pantthumbnails.png",
+      "grafik/frogxybossvideo.png"
     ]
   },
 
