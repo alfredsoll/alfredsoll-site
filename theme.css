@@ -1,105 +1,38 @@
 
-(function () {
-  var storageKey = "alfredsoll-theme";
-  var root = document.documentElement;
-
-  // Hent gemt tema – start med Light Mode første gang
-  var savedTheme = "light";
-
-  try {
-    savedTheme = localStorage.getItem(storageKey) || "light";
-  } catch (e) {
-    savedTheme = "light";
-  }
-
-  if (savedTheme !== "dark") {
-    savedTheme = "light";
-  }
-
-  root.setAttribute("data-theme", savedTheme);
-
-  function setupTheme() {
-    if (document.querySelector(".theme-toggle")) return;
-
-    var button = document.createElement("button");
-    button.className = "theme-toggle";
-    button.type = "button";
-
-    function updateButton() {
-      var dark = root.getAttribute("data-theme") === "dark";
-
-      button.textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
-      button.setAttribute("aria-pressed", dark ? "true" : "false");
-    }
-
-    button.addEventListener("click", function () {
-      var current = root.getAttribute("data-theme");
-      var next = current === "dark" ? "light" : "dark";
-
-      root.setAttribute("data-theme", next);
-
-      try {
-        localStorage.setItem(storageKey, next);
-      } catch (e) {}
-
-      updateButton();
-    });
-
-    // Placer knappen inde i navigationens menu
-    var menu = document.querySelector(".nav .center");
-
-    if (menu) {
-      menu.appendChild(button);
-    }
-
-    updateButton();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupTheme);
-  } else {
-    setupTheme();
-  }
-})();
-
-
-/* Theme button */
+/* Dark Mode knap */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 17px;
-  border-radius: 30px;
+  padding: 11px 18px;
   border: 1px solid var(--theme-border);
+  border-radius: 30px;
   background: var(--theme-surface);
   color: var(--theme-text);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.theme-toggle:hover {
-  transform: translateY(-2px);
+  transition: 0.2s ease;
 }
 
 /* Desktop */
 .nav .center .theme-toggle {
-  margin-left: 5px;
+  margin-left: 0;
 }
 
-/* Mobile menu */
+/* Mobilmenu */
 @media (max-width: 768px) {
+  .center.mobile-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
   .nav .center .theme-toggle {
-    align-self: flex-start;
     margin: 5px 0 0 0;
     min-width: 145px;
     padding: 12px 18px;
-    font-size: 13px;
-  }
-
-  .nav .center.mobile-open {
-    align-items: flex-start;
   }
 }
