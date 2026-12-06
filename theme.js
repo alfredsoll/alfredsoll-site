@@ -42,8 +42,8 @@
         (row * (100 / rows) + Math.random() * 4) + "vh";
 
       logo.style.setProperty("--size", (25 + Math.random() * 30) + "px");
-      logo.style.setProperty("--duration", (2.5 + Math.random() * 1.5) + "s");
-      logo.style.animationDelay = -(Math.random() * 3) + "s";
+      logo.style.setProperty("--duration", (1.2 + Math.random() * 1.2) + "s");
+      logo.style.animationDelay = -(Math.random() * 2) + "s";
 
       loader.appendChild(logo);
     }
