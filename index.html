@@ -16,48 +16,7 @@
   <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-  
-
-<script>
-(function () {
-  function createLogos() {
-    const loader = document.getElementById("page-loader");
-    if (!loader) return;
-
-    loader.innerHTML = "";
-
-    const logoCount = 120;
-    const columns = 12;
-    const rows = 10;
-
-    for (let i = 0; i < logoCount; i++) {
-      const logo = document.createElement("img");
-
-      logo.src = "/tools/navico.png";
-      logo.alt = "";
-      logo.className = "logo-particle";
-
-      const col = i % columns;
-      const row = Math.floor(i / columns);
-
-      logo.style.left = (col * (100 / columns) + Math.random() * 4) + "vw";
-      logo.style.top = (row * (100 / rows) + Math.random() * 4) + "vh";
-      logo.style.setProperty("--size", (25 + Math.random() * 30) + "px");
-      logo.style.setProperty("--duration", (2.5 + Math.random() * 1.5) + "s");
-      logo.style.animationDelay = -(Math.random() * 3) + "s";
-
-      loader.appendChild(logo);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", createLogos);
-  } else {
-    createLogos();
-  }
-})();
-</script>
-
+  <div id="page-loader"></div>
   <!-- NAV -->
     <header class="nav" id="nav">
     <div class="left">
