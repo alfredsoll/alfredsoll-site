@@ -231,6 +231,24 @@ html[data-theme="dark"] .slot {
 
 
 
+
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  overflow: hidden;
+  background: var(--theme-bg);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+#page-loader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .logo-particle {
   position: absolute;
   display: block;
@@ -238,7 +256,6 @@ html[data-theme="dark"] .slot {
   height: var(--size, 35px);
   object-fit: contain;
   pointer-events: none;
-
   animation: logo-fly var(--duration, 3s) linear infinite;
   will-change: transform;
 }
