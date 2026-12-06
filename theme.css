@@ -267,29 +267,7 @@ html[data-theme="dark"] .slot {
   animation: logo-fly var(--duration, 2s) linear infinite;
   animation-fill-mode: backwards;
 
-  filter: drop-shadow(0 0 6px rgba(255,255,255,.65));
   will-change: transform, opacity;
-}
-
-/* Meteorhale */
-.logo-particle::after {
-  content: "";
-  position: absolute;
-  width: 90px;
-  height: 3px;
-  right: 50%;
-  top: 50%;
-  transform: rotate(var(--trail-angle, 45deg));
-  transform-origin: right center;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.15),
-    rgba(255,255,255,.9)
-  );
-
-  filter: blur(1px);
 }
 
 /* Animation */
@@ -301,10 +279,6 @@ html[data-theme="dark"] .slot {
 
   12% {
     opacity: var(--opacity, 1);
-  }
-
-  25% {
-    filter: brightness(1.8) drop-shadow(0 0 12px white);
   }
 
   85% {
