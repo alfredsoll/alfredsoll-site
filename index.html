@@ -18,40 +18,33 @@
 <body>
   
 
-<div id="page-loader">
-  <img class="logo-particle p1" src="/tools/navico.png" alt="">
-  <img class="logo-particle p2" src="/tools/navico.png" alt="">
-  <img class="logo-particle p3" src="/tools/navico.png" alt="">
-  <img class="logo-particle p4" src="/tools/navico.png" alt="">
-  <img class="logo-particle p5" src="/tools/navico.png" alt="">
-  <img class="logo-particle p6" src="/tools/navico.png" alt="">
-  <img class="logo-particle p7" src="/tools/navico.png" alt="">
-  <img class="logo-particle p8" src="/tools/navico.png" alt="">
-  <img class="logo-particle p9" src="/tools/navico.png" alt="">
-  <img class="logo-particle p10" src="/tools/navico.png" alt="">
-  <img class="logo-particle p11" src="/tools/navico.png" alt="">
-  <img class="logo-particle p12" src="/tools/navico.png" alt="">
-  <img class="logo-particle p13" src="/tools/navico.png" alt="">
-  <img class="logo-particle p14" src="/tools/navico.png" alt="">
-  <img class="logo-particle p15" src="/tools/navico.png" alt="">
-  <img class="logo-particle p16" src="/tools/navico.png" alt="">
-  <img class="logo-particle p17" src="/tools/navico.png" alt="">
-  <img class="logo-particle p18" src="/tools/navico.png" alt="">
-  <img class="logo-particle p19" src="/tools/navico.png" alt="">
-  <img class="logo-particle p20" src="/tools/navico.png" alt="">
-  <img class="logo-particle p21" src="/tools/navico.png" alt="">
-  <img class="logo-particle p22" src="/tools/navico.png" alt="">
-  <img class="logo-particle p23" src="/tools/navico.png" alt="">
-  <img class="logo-particle p24" src="/tools/navico.png" alt="">
-  <img class="logo-particle p25" src="/tools/navico.png" alt="">
-  <img class="logo-particle p26" src="/tools/navico.png" alt="">
-  <img class="logo-particle p27" src="/tools/navico.png" alt="">
-  <img class="logo-particle p28" src="/tools/navico.png" alt="">
-  <img class="logo-particle p29" src="/tools/navico.png" alt="">
-  <img class="logo-particle p30" src="/tools/navico.png" alt="">
-  <img class="logo-particle p31" src="/tools/navico.png" alt="">
-  <img class="logo-particle p32" src="/tools/navico.png" alt="">
-</div>
+<div id="page-loader"></div>
+
+<script>
+(function () {
+  const loader = document.getElementById("page-loader");
+  if (!loader) return;
+
+  const logoCount = 80;
+
+  for (let i = 0; i < logoCount; i++) {
+    const logo = document.createElement("img");
+
+    logo.src = "/tools/navico.png";
+    logo.alt = "";
+    logo.className = "logo-particle";
+
+    logo.style.left = Math.random() * 100 + "vw";
+    logo.style.top = Math.random() * 100 + "vh";
+    logo.style.setProperty("--size", (22 + Math.random() * 35) + "px");
+    logo.style.setProperty("--duration", (3 + Math.random() * 4) + "s");
+    logo.style.animationDelay = -(Math.random() * 5) + "s";
+    logo.style.opacity = 0.45 + Math.random() * 0.5;
+
+    loader.appendChild(logo);
+  }
+})();
+</script>
 
 
 
