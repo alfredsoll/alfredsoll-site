@@ -12,12 +12,18 @@
       : "light";
   } catch (e) {}
 
+  // Anvend tema på alle sider
   root.setAttribute("data-theme", savedTheme);
 
   function setupTheme() {
-    // Find telefonens navigationsmenu
-    var menu = document.querySelector(".nav .center");
-    var button = document.querySelector(".theme-toggle");
+    // Find navbaren
+    var nav = document.querySelector(".nav");
+
+    // Ingen navbar = intet tema-toggle
+    if (!nav) return;
+
+    var menu = nav.querySelector(".center");
+    var button = nav.querySelector(".theme-toggle");
 
     if (!button) {
       button = document.createElement("button");
@@ -32,7 +38,8 @@
         ? "☀️ Light Mode"
         : "🌙 Dark Mode";
 
-      button.setAttribute("aria-label",
+      button.setAttribute(
+        "aria-label",
         dark ? "Skift til Light Mode" : "Skift til Dark Mode"
       );
 
@@ -52,11 +59,11 @@
       updateButton();
     };
 
-    // Placér knappen inde i menuen
+    // Placér knappen i navbaren
     if (menu) {
       menu.appendChild(button);
     } else {
-      document.querySelector(".nav")?.appendChild(button);
+      nav.appendChild(button);
     }
 
     updateButton();
