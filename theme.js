@@ -24,12 +24,19 @@
     }
   }
 
+  // PAGE LOADER – minimum visningstid
+  var loaderStart = Date.now();
+  var minimumTime = 1500;
+  
   window.addEventListener("load", function () {
-    setTimeout(hidePageLoader, 250);
+    var elapsed = Date.now() - loaderStart;
+    var remaining = Math.max(0, minimumTime - elapsed);
+  
+    setTimeout(hidePageLoader, remaining);
   });
-
-  // Fallback
-  setTimeout(hidePageLoader, 5000);
+  
+  // Fallback hvis siden tager for lang tid
+  setTimeout(hidePageLoader, 10000);
 
   // THEME BUTTON
   function setupTheme() {
