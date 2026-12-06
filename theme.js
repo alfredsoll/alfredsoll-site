@@ -10,7 +10,7 @@
   } catch (_) {}
 
   const initialTheme =
-    savedTheme === "dark" || savedTheme === "light"
+    savedTheme === "dark" ? "dark" : "light";
       ? savedTheme
       : window.matchMedia &&
         window.matchMedia("(prefers-color-scheme: dark)").matches
