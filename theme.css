@@ -249,6 +249,7 @@ html[data-theme="dark"] .slot {
   pointer-events: none;
 }
 
+
 .logo-particle {
   position: absolute;
   display: block;
@@ -256,7 +257,8 @@ html[data-theme="dark"] .slot {
   height: var(--size, 35px);
   object-fit: contain;
   pointer-events: none;
-  animation: logo-fly var(--duration, 3s) linear infinite;
+
+  animation: logo-fly var(--duration, 1.8s) linear infinite;
   will-change: transform;
 }
 
@@ -266,6 +268,6 @@ html[data-theme="dark"] .slot {
   }
 
   100% {
-    transform: translate(-15vw, 15vh) rotate(360deg);
+    transform: translate(-120vw, 120vh) rotate(-360deg);
   }
 }
