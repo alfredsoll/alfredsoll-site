@@ -1,38 +1,41 @@
 
-/* Dark Mode knap */
+/* Theme button */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 11px 18px;
-  border: 1px solid var(--theme-border);
+  padding: 10px 17px;
   border-radius: 30px;
+  border: 1px solid var(--theme-border);
   background: var(--theme-surface);
   color: var(--theme-text);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: 0.2s ease;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
 }
 
 /* Desktop */
 .nav .center .theme-toggle {
-  margin-left: 0;
+  margin-left: 5px;
 }
 
-/* Mobilmenu */
+/* Mobile menu */
 @media (max-width: 768px) {
-  .center.mobile-open {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
   .nav .center .theme-toggle {
+    align-self: flex-start;
     margin: 5px 0 0 0;
     min-width: 145px;
     padding: 12px 18px;
+    font-size: 13px;
+  }
+
+  .nav .center.mobile-open {
+    align-items: flex-start;
   }
 }
