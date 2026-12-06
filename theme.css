@@ -187,3 +187,32 @@ html[data-theme="dark"] .slot {
     transition: none;
   }
 }
+
+/* Mobiloptimering af Light/Dark Mode knappen */
+@media (max-width: 768px) {
+  .nav .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 4px auto;
+    padding: 10px 18px;
+    min-width: 145px;
+    font-size: 12px;
+    border-radius: 30px;
+    white-space: nowrap;
+  }
+
+  .theme-toggle {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* Ekstra små telefoner */
+@media (max-width: 380px) {
+  .nav .theme-toggle {
+    min-width: 130px;
+    padding: 9px 14px;
+    font-size: 11px;
+  }
+}
