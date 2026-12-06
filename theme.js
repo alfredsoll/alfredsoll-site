@@ -3,7 +3,7 @@
   var storageKey = "alfredsoll-theme";
   var root = document.documentElement;
 
-  // Hent gemt tema – start med Light Mode første gang
+  // Hent brugerens gemte tema
   var savedTheme = "light";
 
   try {
@@ -12,6 +12,7 @@
     savedTheme = "light";
   }
 
+  // Brug gemt tema, ellers Light Mode
   if (savedTheme !== "dark") {
     savedTheme = "light";
   }
@@ -19,7 +20,10 @@
   root.setAttribute("data-theme", savedTheme);
 
   function setupTheme() {
-    if (document.querySelector(".theme-toggle")) return;
+    // Undgå at oprette flere knapper
+    if (document.querySelector(".theme-toggle")) {
+      return;
+    }
 
     var button = document.createElement("button");
     button.className = "theme-toggle";
@@ -28,7 +32,10 @@
     function updateButton() {
       var dark = root.getAttribute("data-theme") === "dark";
 
-      button.textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+      button.innerHTML = dark
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
       button.setAttribute("aria-pressed", dark ? "true" : "false");
     }
 
@@ -45,11 +52,12 @@
       updateButton();
     });
 
-    // Placer knappen inde i navigationens menu
-    var menu = document.querySelector(".nav .center");
+    var nav = document.querySelector(".nav");
 
-    if (menu) {
-      menu.appendChild(button);
+    if (nav) {
+      nav.appendChild(button);
+    } else {
+      document.body.appendChild(button);
     }
 
     updateButton();
