@@ -213,3 +213,30 @@ html[data-theme="dark"] .slot {
     margin-left: 18px;
   }
 }
+
+/* FIX: Vertikal centrering af navbar */
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav .brand,
+.nav .center,
+.nav .center a,
+.nav .hamburger,
+.nav .theme-toggle {
+  display: flex;
+  align-items: center;
+}
+
+/* Sørg for at teksten står præcist i midten */
+.nav .center a {
+  line-height: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.nav .theme-toggle {
+  line-height: 1;
+  vertical-align: middle;
+}
