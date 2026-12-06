@@ -15,39 +15,63 @@
   root.setAttribute("data-theme", savedTheme);
 
   // OPRET LOGOER MED DET SAMME DOM ER KLAR
-  function createLogos() {
-    var loader = document.getElementById("page-loader");
-    if (!loader) return;
+  
+function createLogos() {
+  var loader = document.getElementById("page-loader");
+  if (!loader) return;
 
-    loader.innerHTML = "";
+  loader.innerHTML = "";
 
-    var logoCount = 120;
-    var columns = 12;
-    var rows = 10;
+  var logoCount = 120;
+  var columns = 12;
+  var rows = 10;
 
-    for (var i = 0; i < logoCount; i++) {
-      var logo = document.createElement("img");
+  for (var i = 0; i < logoCount; i++) {
+    var logo = document.createElement("img");
 
-      logo.src = "/tools/navico.png";
-      logo.alt = "";
-      logo.className = "logo-particle";
+    logo.src = "/tools/navico.png";
+    logo.alt = "";
+    logo.className = "logo-particle";
 
-      var col = i % columns;
-      var row = Math.floor(i / columns);
+    var col = i % columns;
+    var row = Math.floor(i / columns);
 
-      logo.style.left =
-        (col * (100 / columns) + Math.random() * 4) + "vw";
+    logo.style.left =
+      (col * (100 / columns) + Math.random() * 4) + "vw";
 
-      logo.style.top =
-        (row * (100 / rows) + Math.random() * 4) + "vh";
+    logo.style.top =
+      (row * (100 / rows) + Math.random() * 4) + "vh";
 
-      logo.style.setProperty("--size", (25 + Math.random() * 30) + "px");
-      logo.style.setProperty("--duration", (1.2 + Math.random() * 1.2) + "s");
-      logo.style.animationDelay = -(Math.random() * 2) + "s";
+    // Tre forskellige dybdelag
+    var layer = i % 3;
 
-      loader.appendChild(logo);
+    if (layer === 0) {
+      // Baggrund
+      logo.style.setProperty("--size", (17 + Math.random() * 13) + "px");
+      logo.style.setProperty("--duration", (2.2 + Math.random() * 1.2) + "s");
+      logo.style.setProperty("--opacity", "0.35");
+    } else if (layer === 1) {
+      // Mellemgrund
+      logo.style.setProperty("--size", (28 + Math.random() * 17) + "px");
+      logo.style.setProperty("--duration", (1.6 + Math.random() * 0.8) + "s");
+      logo.style.setProperty("--opacity", "0.7");
+    } else {
+      // Forgrund
+      logo.style.setProperty("--size", (42 + Math.random() * 25) + "px");
+      logo.style.setProperty("--duration", (1.1 + Math.random() * 0.6) + "s");
+      logo.style.setProperty("--opacity", "1");
     }
+
+    // Små bølger af logoer
+    var wave = Math.floor(i / 30);
+    var delay = wave * 0.2 + Math.random() * 0.15;
+
+    logo.style.animationDelay = delay + "s";
+
+    loader.appendChild(logo);
   }
+}
+
 
   // LOADER
   function hidePageLoader() {
