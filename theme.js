@@ -3,7 +3,7 @@
   var storageKey = "alfredsoll-theme";
   var root = document.documentElement;
 
-  // Hent gemt tema
+  // TEMA
   var savedTheme = "light";
 
   try {
@@ -12,10 +12,44 @@
       : "light";
   } catch (e) {}
 
-  // Anvend tema på alle sider
   root.setAttribute("data-theme", savedTheme);
 
-  // PAGE LOADER
+  // OPRET LOGOER MED DET SAMME DOM ER KLAR
+  function createLogos() {
+    var loader = document.getElementById("page-loader");
+    if (!loader) return;
+
+    loader.innerHTML = "";
+
+    var logoCount = 120;
+    var columns = 12;
+    var rows = 10;
+
+    for (var i = 0; i < logoCount; i++) {
+      var logo = document.createElement("img");
+
+      logo.src = "/tools/navico.png";
+      logo.alt = "";
+      logo.className = "logo-particle";
+
+      var col = i % columns;
+      var row = Math.floor(i / columns);
+
+      logo.style.left =
+        (col * (100 / columns) + Math.random() * 4) + "vw";
+
+      logo.style.top =
+        (row * (100 / rows) + Math.random() * 4) + "vh";
+
+      logo.style.setProperty("--size", (25 + Math.random() * 30) + "px");
+      logo.style.setProperty("--duration", (2.5 + Math.random() * 1.5) + "s");
+      logo.style.animationDelay = -(Math.random() * 3) + "s";
+
+      loader.appendChild(logo);
+    }
+  }
+
+  // LOADER
   function hidePageLoader() {
     var loader = document.getElementById("page-loader");
 
@@ -24,25 +58,19 @@
     }
   }
 
-  // PAGE LOADER – minimum visningstid
   var loaderStart = Date.now();
   var minimumTime = 1500;
-  
-  window.addEventListener("load", function () {
+
+  function finishLoading() {
     var elapsed = Date.now() - loaderStart;
     var remaining = Math.max(0, minimumTime - elapsed);
-  
+
     setTimeout(hidePageLoader, remaining);
-  });
-  
-  // Fallback hvis siden tager for lang tid
-  setTimeout(hidePageLoader, 10000);
+  }
 
   // THEME BUTTON
   function setupTheme() {
     var nav = document.querySelector(".nav");
-
-    // Ingen navbar = ingen knap
     if (!nav) return;
 
     var menu = nav.querySelector(".center");
@@ -57,21 +85,18 @@
     function updateButton() {
       var dark = root.getAttribute("data-theme") === "dark";
 
-      button.textContent = dark
-        ? "☀️ Light Mode"
-        : "🌙 Dark Mode";
-
+      button.textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
       button.setAttribute(
         "aria-label",
         dark ? "Skift til Light Mode" : "Skift til Dark Mode"
       );
-
       button.setAttribute("aria-pressed", dark ? "true" : "false");
     }
 
     button.onclick = function () {
-      var current = root.getAttribute("data-theme");
-      var next = current === "dark" ? "light" : "dark";
+      var next = root.getAttribute("data-theme") === "dark"
+        ? "light"
+        : "dark";
 
       root.setAttribute("data-theme", next);
 
@@ -91,9 +116,22 @@
     updateButton();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupTheme);
-  } else {
+  function initialize() {
+    createLogos();
     setupTheme();
   }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize);
+  } else {
+    initialize();
+  }
+
+  if (document.readyState === "complete") {
+    finishLoading();
+  } else {
+    window.addEventListener("load", finishLoading, { once: true });
+  }
+
+  setTimeout(hidePageLoader, 10000);
 })();
