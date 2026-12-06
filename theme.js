@@ -16,7 +16,62 @@
 
   // OPRET LOGOER MED DET SAMME DOM ER KLAR
   
-v
+
+function createLogos() {
+  var loader = document.getElementById("page-loader");
+  if (!loader) return;
+
+  loader.innerHTML = "";
+
+  var logoCount = 120;
+
+  for (var i = 0; i < logoCount; i++) {
+    var logo = document.createElement("div");
+    logo.className = "logo-particle";
+
+    var fromBottom = i % 3 === 0;
+
+    // Logoer, der kommer fra bunden
+    if (fromBottom) {
+      logo.style.left = Math.random() * 100 + "vw";
+      logo.style.top = (85 + Math.random() * 20) + "vh";
+      logo.style.setProperty("--travel-x", (20 + Math.random() * 50) + "vw");
+      logo.style.setProperty("--travel-y", -(120 + Math.random() * 30) + "vh");
+      logo.style.setProperty("--trail-angle", "135deg");
+    } else {
+      // Logoer, der flyver diagonalt over skærmen
+      logo.style.left = Math.random() * 110 + "vw";
+      logo.style.top = Math.random() * 100 + "vh";
+      logo.style.setProperty("--travel-x", -(110 + Math.random() * 30) + "vw");
+      logo.style.setProperty("--travel-y", (110 + Math.random() * 30) + "vh");
+      logo.style.setProperty("--trail-angle", "45deg");
+    }
+
+    // Tre forskellige dybdelag
+    var layer = i % 3;
+
+    if (layer === 0) {
+      logo.style.setProperty("--size", "20px");
+      logo.style.setProperty("--duration", "2.8s");
+      logo.style.setProperty("--opacity", "0.4");
+    } else if (layer === 1) {
+      logo.style.setProperty("--size", "36px");
+      logo.style.setProperty("--duration", "2s");
+      logo.style.setProperty("--opacity", "0.75");
+    } else {
+      logo.style.setProperty("--size", "55px");
+      logo.style.setProperty("--duration", "1.35s");
+      logo.style.setProperty("--opacity", "1");
+    }
+
+    // Små bølger
+    var wave = Math.floor(i / 20);
+    logo.style.animationDelay = (wave * 0.07 + Math.random() * 0.12) + "s";
+
+    loader.appendChild(logo);
+  }
+}
+
 
 
   // LOADER
