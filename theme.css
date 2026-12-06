@@ -265,30 +265,35 @@ html[data-theme="dark"] .slot {
 
 /* Alle starter i øverste højre hjørne */
 
-.p1  { --size: 42px; --duration: 3.2s; --delay: 0s; }
-.p2  { --size: 28px; --duration: 3.8s; --delay: .12s; }
-.p3  { --size: 52px; --duration: 3s; --delay: .24s; }
-.p4  { --size: 34px; --duration: 4s; --delay: .36s; }
-.p5  { --size: 45px; --duration: 3.4s; --delay: .48s; }
-.p6  { --size: 25px; --duration: 3.6s; --delay: .60s; }
-.p7  { --size: 56px; --duration: 3.1s; --delay: .72s; }
-.p8  { --size: 36px; --duration: 4.2s; --delay: .84s; }
-.p9  { --size: 30px; --duration: 3.3s; --delay: .96s; }
-.p10 { --size: 48px; --duration: 3.7s; --delay: 1.08s; }
-.p11 { --size: 26px; --duration: 3.2s; --delay: 1.20s; }
-.p12 { --size: 40px; --duration: 4s; --delay: 1.32s; }
-.p13 { --size: 54px; --duration: 3.5s; --delay: 1.44s; }
-.p14 { --size: 32px; --duration: 3s; --delay: 1.56s; }
-.p15 { --size: 44px; --duration: 3.9s; --delay: 1.68s; }
-.p16 { --size: 29px; --duration: 3.3s; --delay: 1.80s; }
-.p17 { --size: 50px; --duration: 3.6s; --delay: 1.92s; }
-.p18 { --size: 35px; --duration: 4.1s; --delay: 2.04s; }
-.p19 { --size: 27px; --duration: 3.2s; --delay: 2.16s; }
-.p20 { --size: 46px; --duration: 3.8s; --delay: 2.28s; }
-.p21 { --size: 38px; --duration: 3.4s; --delay: 2.40s; }
-.p22 { --size: 53px; --duration: 3.7s; --delay: 2.52s; }
-.p23 { --size: 31px; --duration: 3.1s; --delay: 2.64s; }
-.p24 { --size: 43px; --duration: 4s; --delay: 2.76s; }
+
+/* Logoer fordelt over hele skærmen */
+
+.p1  { left: 95%; top: -10%; --size: 48px; --delay: -.2s; }
+.p2  { left: 75%; top: 5%; --size: 30px; --delay: -1.4s; }
+.p3  { left: 110%; top: 25%; --size: 55px; --delay: -2.1s; }
+.p4  { left: 55%; top: -20%; --size: 36px; --delay: -.8s; }
+.p5  { left: 100%; top: 55%; --size: 28px; --delay: -1.8s; }
+.p6  { left: 35%; top: -15%; --size: 52px; --delay: -2.6s; }
+.p7  { left: 85%; top: 75%; --size: 34px; --delay: -1s; }
+.p8  { left: 120%; top: 45%; --size: 44px; --delay: -2.9s; }
+.p9  { left: 65%; top: 35%; --size: 25px; --delay: -.5s; }
+.p10 { left: 45%; top: 65%; --size: 40px; --delay: -2s; }
+.p11 { left: 115%; top: -25%; --size: 32px; --delay: -1.2s; }
+.p12 { left: 20%; top: 15%; --size: 46px; --delay: -2.4s; }
+
+.p13 { left: 90%; top: 40%; --size: 38px; --delay: -1.7s; }
+.p14 { left: 60%; top: 80%; --size: 29px; --delay: -.9s; }
+.p15 { left: 105%; top: 10%; --size: 50px; --delay: -2.2s; }
+.p16 { left: 30%; top: 45%; --size: 35px; --delay: -1.1s; }
+.p17 { left: 80%; top: -15%; --size: 43px; --delay: -2.7s; }
+.p18 { left: 50%; top: 55%; --size: 27px; --delay: -.6s; }
+.p19 { left: 125%; top: 70%; --size: 54px; --delay: -1.9s; }
+.p20 { left: 15%; top: 85%; --size: 33px; --delay: -2.5s; }
+.p21 { left: 70%; top: 20%; --size: 41px; --delay: -.4s; }
+.p22 { left: 40%; top: 90%; --size: 31px; --delay: -1.5s; }
+.p23 { left: 100%; top: 90%; --size: 47px; --delay: -2.8s; }
+.p24 { left: 25%; top: 30%; --size: 37px; --delay: -1.3s; }
+
 
 @keyframes logo-fly {
   0% {
