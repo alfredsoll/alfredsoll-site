@@ -20,39 +20,43 @@
 
 <script>
 (function () {
-  const loader = document.getElementById("page-loader");
-  if (!loader) return;
+  function createLogos() {
+    const loader = document.getElementById("page-loader");
+    if (!loader) return;
 
-  const logoCount = 120;
-  const columns = 12;
-  const rows = 10;
+    loader.innerHTML = "";
 
-  for (let i = 0; i < logoCount; i++) {
-    const logo = document.createElement("img");
+    const logoCount = 120;
+    const columns = 12;
+    const rows = 10;
 
-    logo.src = "/tools/navico.png";
-    logo.alt = "";
-    logo.className = "logo-particle";
+    for (let i = 0; i < logoCount; i++) {
+      const logo = document.createElement("img");
 
-    // Fordel logoerne jævnt i et gitter med lidt tilfældighed
-    const col = i % columns;
-    const row = Math.floor(i / columns);
+      logo.src = "/tools/navico.png";
+      logo.alt = "";
+      logo.className = "logo-particle";
 
-    logo.style.left =
-      (col * (100 / columns) + Math.random() * 5) + "vw";
+      const col = i % columns;
+      const row = Math.floor(i / columns);
 
-    logo.style.top =
-      (row * (100 / rows) + Math.random() * 5) + "vh";
+      logo.style.left = (col * (100 / columns) + Math.random() * 4) + "vw";
+      logo.style.top = (row * (100 / rows) + Math.random() * 4) + "vh";
+      logo.style.setProperty("--size", (25 + Math.random() * 30) + "px");
+      logo.style.setProperty("--duration", (2.5 + Math.random() * 1.5) + "s");
+      logo.style.animationDelay = -(Math.random() * 3) + "s";
 
-    logo.style.setProperty("--size", (25 + Math.random() * 30) + "px");
-    logo.style.setProperty("--duration", (2.5 + Math.random() * 1.5) + "s");
-    logo.style.animationDelay = -(Math.random() * 2) + "s";
+      loader.appendChild(logo);
+    }
+  }
 
-    loader.appendChild(logo);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", createLogos);
+  } else {
+    createLogos();
   }
 })();
 </script>
-
 
   <!-- NAV -->
     <header class="nav" id="nav">
