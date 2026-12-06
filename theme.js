@@ -3,43 +3,43 @@
   var storageKey = "alfredsoll-theme";
   var root = document.documentElement;
 
-  // Hent brugerens gemte tema
+  // Hent gemt tema
   var savedTheme = "light";
 
   try {
-    savedTheme = localStorage.getItem(storageKey) || "light";
-  } catch (e) {
-    savedTheme = "light";
-  }
-
-  // Brug gemt tema, ellers Light Mode
-  if (savedTheme !== "dark") {
-    savedTheme = "light";
-  }
+    savedTheme = localStorage.getItem(storageKey) === "dark"
+      ? "dark"
+      : "light";
+  } catch (e) {}
 
   root.setAttribute("data-theme", savedTheme);
 
   function setupTheme() {
-    // Undgå at oprette flere knapper
-    if (document.querySelector(".theme-toggle")) {
-      return;
-    }
+    // Find telefonens navigationsmenu
+    var menu = document.querySelector(".nav .center");
+    var button = document.querySelector(".theme-toggle");
 
-    var button = document.createElement("button");
-    button.className = "theme-toggle";
-    button.type = "button";
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-toggle";
+    }
 
     function updateButton() {
       var dark = root.getAttribute("data-theme") === "dark";
 
-      button.innerHTML = dark
+      button.textContent = dark
         ? "☀️ Light Mode"
         : "🌙 Dark Mode";
+
+      button.setAttribute("aria-label",
+        dark ? "Skift til Light Mode" : "Skift til Dark Mode"
+      );
 
       button.setAttribute("aria-pressed", dark ? "true" : "false");
     }
 
-    button.addEventListener("click", function () {
+    button.onclick = function () {
       var current = root.getAttribute("data-theme");
       var next = current === "dark" ? "light" : "dark";
 
@@ -50,14 +50,13 @@
       } catch (e) {}
 
       updateButton();
-    });
+    };
 
-    var nav = document.querySelector(".nav");
-
-    if (nav) {
-      nav.appendChild(button);
+    // Placér knappen inde i menuen
+    if (menu) {
+      menu.appendChild(button);
     } else {
-      document.body.appendChild(button);
+      document.querySelector(".nav")?.appendChild(button);
     }
 
     updateButton();
