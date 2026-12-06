@@ -213,3 +213,19 @@ html[data-theme="dark"] .slot {
     margin-left: 18px;
   }
 }
+
+/* Centrer teksten i navbaren vandret */
+.nav .center {
+  text-align: center;
+}
+
+.nav .center a {
+  vertical-align: middle;
+}
+
+/* Behold mobilmenuens eksisterende layout */
+@media (max-width: 768px) {
+  .nav .center {
+    text-align: left;
+  }
+}
