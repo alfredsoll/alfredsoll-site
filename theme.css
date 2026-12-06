@@ -239,16 +239,16 @@ html[data-theme="dark"] .slot {
   border-radius: 50%;
   pointer-events: none;
 
-  animation: logo-fly var(--duration, 4s) linear infinite;
+  animation: logo-fly var(--duration, 3s) linear infinite;
   will-change: transform;
 }
 
 @keyframes logo-fly {
   0% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
+    transform: translate(0, 0) rotate(0deg);
   }
 
   100% {
-    transform: translate(-35vw, 35vh) rotate(-360deg) scale(0.8);
+    transform: translate(-15vw, 15vh) rotate(-360deg);
   }
 }
