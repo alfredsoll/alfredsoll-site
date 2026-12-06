@@ -217,11 +217,10 @@ html[data-theme="dark"] .slot {
 
 
 
-/* Kun centrering af teksten på computer */
+/* Flyt navbar-teksten lidt ned */
 @media (min-width: 769px) {
-  .nav .center {
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
+  .nav .center a {
+    position: relative;
+    top: 3px;
   }
 }
