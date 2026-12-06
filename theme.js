@@ -1,64 +1,62 @@
 
-(() => {
-  const storageKey = "alfredsoll-theme";
-  const root = document.documentElement;
+(function () {
+  var storageKey = "alfredsoll-theme";
+  var root = document.documentElement;
 
-  let savedTheme = null;
+  // Hent brugerens gemte tema
+  var savedTheme = "light";
 
   try {
-    savedTheme = localStorage.getItem(storageKey);
-  } catch (_) {}
+    savedTheme = localStorage.getItem(storageKey) || "light";
+  } catch (e) {
+    savedTheme = "light";
+  }
 
-  const initialTheme =
-    savedTheme === "dark" ? "dark" : "light";
-      ? savedTheme
-      : window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+  // Brug gemt tema, ellers Light Mode
+  if (savedTheme !== "dark") {
+    savedTheme = "light";
+  }
 
-  root.dataset.theme = initialTheme;
+  root.setAttribute("data-theme", savedTheme);
 
-  function addToggle() {
-    if (document.querySelector(".theme-toggle")) return;
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "theme-toggle";
-    button.setAttribute("aria-label", "Skift farvetema");
-
-    function updateButton() {
-      const dark = root.dataset.theme === "dark";
-
-      button.innerHTML = dark
-        ? "<span aria-hidden='true'>☀️</span> Light mode"
-        : "<span aria-hidden='true'>🌙</span> Dark mode";
-
-      button.setAttribute("aria-pressed", String(dark));
+  function setupTheme() {
+    // Undgå at oprette flere knapper
+    if (document.querySelector(".theme-toggle")) {
+      return;
     }
 
-    button.addEventListener("click", () => {
-      const next =
-        root.dataset.theme === "dark" ? "light" : "dark";
+    var button = document.createElement("button");
+    button.className = "theme-toggle";
+    button.type = "button";
 
-      root.dataset.theme = next;
+    function updateButton() {
+      var dark = root.getAttribute("data-theme") === "dark";
+
+      button.innerHTML = dark
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+    }
+
+    button.addEventListener("click", function () {
+      var current = root.getAttribute("data-theme");
+      var next = current === "dark" ? "light" : "dark";
+
+      root.setAttribute("data-theme", next);
 
       try {
         localStorage.setItem(storageKey, next);
-      } catch (_) {}
+      } catch (e) {}
 
       updateButton();
     });
 
-    const nav = document.querySelector(".nav");
+    var nav = document.querySelector(".nav");
 
     if (nav) {
       nav.appendChild(button);
     } else {
-      button.style.position = "fixed";
-      button.style.top = "24px";
-      button.style.right = "5%";
-      button.style.zIndex = "10000";
       document.body.appendChild(button);
     }
 
@@ -66,10 +64,8 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", addToggle, {
-      once: true
-    });
+    document.addEventListener("DOMContentLoaded", setupTheme);
   } else {
-    addToggle();
+    setupTheme();
   }
 })();
