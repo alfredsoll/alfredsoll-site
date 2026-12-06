@@ -232,6 +232,7 @@ html[data-theme="dark"] .slot {
 
 
 
+
 #page-loader {
   position: fixed;
   inset: 0;
@@ -249,18 +250,72 @@ html[data-theme="dark"] .slot {
   pointer-events: none;
 }
 
-
 .logo-particle {
   position: absolute;
   display: block;
   width: var(--size, 35px);
   height: var(--size, 35px);
-  object-fit: contain;
+
+  background-image: url("/tools/navico.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: 0;
   pointer-events: none;
 
-  animation: logo-fly var(--duration, 1.8s) linear infinite;
-  will-change: transform;
+  animation: logo-fly var(--duration, 2s) linear infinite;
+  animation-fill-mode: backwards;
+
+  filter: drop-shadow(0 0 6px rgba(255,255,255,.65));
+  will-change: transform, opacity;
 }
 
+/* Meteorhale */
+.logo-particle::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 3px;
+  right: 50%;
+  top: 50%;
+  transform: rotate(var(--trail-angle, 45deg));
+  transform-origin: right center;
 
-v
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.15),
+    rgba(255,255,255,.9)
+  );
+
+  filter: blur(1px);
+}
+
+/* Animation */
+@keyframes logo-fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(.65);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: var(--opacity, 1);
+  }
+
+  25% {
+    filter: brightness(1.8) drop-shadow(0 0 12px white);
+  }
+
+  85% {
+    opacity: var(--opacity, 1);
+  }
+
+  100% {
+    transform:
+      translate(var(--travel-x), var(--travel-y))
+      rotate(540deg)
+      scale(1.15);
+    opacity: 0;
+  }
+}
