@@ -215,9 +215,22 @@ html[data-theme="dark"] .slot {
 }
 
 /* FIX: Vertikal centrering af navbar */
+/* NAVBAR – behold eksisterende desktop-layout */
 .nav {
-  display: flex;
   align-items: center;
+}
+
+/* Kun mobil */
+@media (max-width: 768px) {
+  .nav .center a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .nav .center {
+    align-items: flex-start;
+  }
 }
 
 .nav .brand,
