@@ -26,7 +26,7 @@
 
   // PAGE LOADER – minimum visningstid
   var loaderStart = Date.now();
-  var minimumTime = 2500;
+  var minimumTime = 1500;
   
   window.addEventListener("load", function () {
     var elapsed = Date.now() - loaderStart;
