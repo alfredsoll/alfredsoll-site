@@ -75,3 +75,6 @@
     setupTheme();
   }
 })();
+
+
+root.setAttribute("data-theme", savedTheme);
