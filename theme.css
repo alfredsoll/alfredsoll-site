@@ -1,189 +1,25 @@
 
-:root {
-  color-scheme: light;
-  --theme-bg: #ffffff;
-  --theme-text: #111111;
-  --theme-muted: #666666;
-  --theme-surface: #f7f7f7;
-  --theme-border: rgba(0,0,0,.08);
-  --theme-nav: rgba(255,255,255,.78);
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --theme-bg: #101114;
-  --theme-text: #f3f4f6;
-  --theme-muted: #a1a1aa;
-  --theme-surface: #191b20;
-  --theme-border: rgba(255,255,255,.10);
-  --theme-nav: rgba(24,25,30,.82);
-}
-
-body {
-  background-color: var(--theme-bg);
-  color: var(--theme-text);
-  transition: background-color .25s ease, color .25s ease;
-}
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  border: 1px solid var(--theme-border);
-  border-radius: 999px;
-  padding: 10px 15px;
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  font: 600 13px/1 Inter, sans-serif;
-  cursor: pointer;
-  transition: background .2s ease, border-color .2s ease, transform .2s ease;
-  white-space: nowrap;
-}
-
-.theme-toggle:hover {
-  transform: translateY(-1px);
-}
-
-.nav .theme-toggle {
-  margin-left: 18px;
-}
-
-html[data-theme="dark"] .nav {
-  background: var(--theme-nav);
-  border-color: var(--theme-border);
-  box-shadow: 0 12px 35px rgba(0,0,0,.24);
-}
-
-html[data-theme="dark"] .nav.scrolled {
-  background: var(--theme-nav);
-}
-
-html[data-theme="dark"] .nav a,
-html[data-theme="dark"] .brand,
-html[data-theme="dark"] h1,
-html[data-theme="dark"] h2,
-html[data-theme="dark"] h3,
-html[data-theme="dark"] h4 {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] p,
-html[data-theme="dark"] .about-text p,
-html[data-theme="dark"] .extra-grid p,
-html[data-theme="dark"] .tool p,
-html[data-theme="dark"] .partner-info p,
-html[data-theme="dark"] .page-sub,
-html[data-theme="dark"] .project-meta {
-  color: var(--theme-muted);
-}
-
-html[data-theme="dark"] .tool,
-html[data-theme="dark"] .extra-grid div,
-html[data-theme="dark"] .partner,
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .review-card,
-html[data-theme="dark"] .slot,
-html[data-theme="dark"] .about-highlight,
-html[data-theme="dark"] .service,
-html[data-theme="dark"] .birthday-card {
-  background: var(--theme-surface);
-  color: var(--theme-text);
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .footer {
-  background: #15171c;
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .footer a,
-html[data-theme="dark"] .footer-brand,
-html[data-theme="dark"] .footer .brand {
-  color: #d4d4d8;
-}
-
-html[data-theme="dark"] .footer-bottom,
-html[data-theme="dark"] .footer-sub {
-  color: #92929b;
-}
-
-html[data-theme="dark"] .footer-col:not(:last-child)::after {
-  background: var(--theme-border);
-}
-
-html[data-theme="dark"] .dropdown-content {
-  background: #1b1d23;
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .dropdown-content a:hover {
-  background: #292c34;
-}
-
-html[data-theme="dark"] .partner-badge {
-  background: #e5e7eb;
-  color: #111827;
-}
-
-html[data-theme="dark"] .partner:hover .partner-arrow {
-  color: #fff;
-}
-
-html[data-theme="dark"] .hidden-letter {
-  color: rgba(255,255,255,.8);
-  background: rgba(255,255,255,.10);
-}
-
-html[data-theme="dark"] .legal-block p,
-html[data-theme="dark"] .service p,
-html[data-theme="dark"] .review-text,
-html[data-theme="dark"] .birthday-card p {
-  color: var(--theme-muted);
-}
-
-html[data-theme="dark"] .legal-block {
-  border-left-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .legal-block:hover {
-  border-left-color: rgba(255,255,255,.3);
-}
-
-html[data-theme="dark"] .back-link {
-  color: #c4c4cc;
-}
-
-html[data-theme="dark"] .floating-contact {
-  background: #202229;
-  color: #f4f4f5;
-  border-color: var(--theme-border);
-}
-
-html[data-theme="dark"] .hamburger {
-  color: var(--theme-text);
-}
-
-html[data-theme="dark"] .slot {
-  border-color: var(--theme-border);
-}
-
-@media (max-width: 900px) {
-  .nav .theme-toggle {
-    margin-left: 0;
-  }
-}
-
+/* TELEFON NAVBAR */
 @media (max-width: 768px) {
-  .nav .theme-toggle {
+  .nav .center .theme-toggle {
+    display: inline-flex;
     align-self: flex-start;
+    justify-content: center;
+    margin: 12px 0 4px 0;
+    padding: 12px 18px;
+    min-height: 44px;
+    width: fit-content;
+    font-size: 13px;
+  }
+
+  .nav .center {
+    align-items: flex-start;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body,
-  .theme-toggle {
-    transition: none;
+/* DESKTOP NAVBAR */
+@media (min-width: 769px) {
+  .nav .center .theme-toggle {
+    margin-left: 18px;
   }
 }
