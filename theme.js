@@ -77,4 +77,21 @@
 })();
 
 
+
 root.setAttribute("data-theme", savedTheme);
+
+// PAGE LOADER
+function hidePageLoader() {
+  var loader = document.getElementById("page-loader");
+
+  if (loader) {
+    loader.classList.add("loaded");
+  }
+}
+
+window.addEventListener("load", function () {
+  setTimeout(hidePageLoader, 250);
+});
+
+// Fallback hvis indlæsningen tager for lang tid
+setTimeout(hidePageLoader, 5000);
