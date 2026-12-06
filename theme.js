@@ -15,11 +15,27 @@
   // Anvend tema på alle sider
   root.setAttribute("data-theme", savedTheme);
 
+  // PAGE LOADER
+  function hidePageLoader() {
+    var loader = document.getElementById("page-loader");
+
+    if (loader) {
+      loader.classList.add("loaded");
+    }
+  }
+
+  window.addEventListener("load", function () {
+    setTimeout(hidePageLoader, 250);
+  });
+
+  // Fallback
+  setTimeout(hidePageLoader, 5000);
+
+  // THEME BUTTON
   function setupTheme() {
-    // Find navbaren
     var nav = document.querySelector(".nav");
 
-    // Ingen navbar = intet tema-toggle
+    // Ingen navbar = ingen knap
     if (!nav) return;
 
     var menu = nav.querySelector(".center");
@@ -59,7 +75,6 @@
       updateButton();
     };
 
-    // Placér knappen i navbaren
     if (menu) {
       menu.appendChild(button);
     } else {
@@ -75,23 +90,3 @@
     setupTheme();
   }
 })();
-
-
-
-root.setAttribute("data-theme", savedTheme);
-
-// PAGE LOADER
-function hidePageLoader() {
-  var loader = document.getElementById("page-loader");
-
-  if (loader) {
-    loader.classList.add("loaded");
-  }
-}
-
-window.addEventListener("load", function () {
-  setTimeout(hidePageLoader, 250);
-});
-
-// Fallback hvis indlæsningen tager for lang tid
-setTimeout(hidePageLoader, 5000);
