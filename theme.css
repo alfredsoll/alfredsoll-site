@@ -233,10 +233,10 @@ html[data-theme="dark"] .slot {
 
 .logo-particle {
   position: absolute;
+  display: block;
   width: var(--size, 35px);
   height: var(--size, 35px);
   object-fit: contain;
-  border-radius: 50%;
   pointer-events: none;
 
   animation: logo-fly var(--duration, 3s) linear infinite;
@@ -249,6 +249,6 @@ html[data-theme="dark"] .slot {
   }
 
   100% {
-    transform: translate(-15vw, 15vh) rotate(-360deg);
+    transform: translate(-15vw, 15vh) rotate(360deg);
   }
 }
