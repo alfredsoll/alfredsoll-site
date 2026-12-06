@@ -1,71 +1,55 @@
 
 (function () {
-  var STORAGE_KEY = "alfredsoll-theme";
+  var storageKey = "alfredsoll-theme";
   var root = document.documentElement;
 
-  // Hent gemt tema
-  var theme = "light";
+  // Hent gemt tema – start med Light Mode første gang
+  var savedTheme = "light";
 
   try {
-    var saved = localStorage.getItem(STORAGE_KEY);
+    savedTheme = localStorage.getItem(storageKey) || "light";
+  } catch (e) {
+    savedTheme = "light";
+  }
 
-    if (saved === "dark" || saved === "light") {
-      theme = saved;
-    }
-  } catch (e) {}
+  if (savedTheme !== "dark") {
+    savedTheme = "light";
+  }
 
-  root.setAttribute("data-theme", theme);
+  root.setAttribute("data-theme", savedTheme);
 
   function setupTheme() {
-    // Find den eksisterende knap eller opret en ny
-    var button = document.querySelector(".theme-toggle");
+    if (document.querySelector(".theme-toggle")) return;
 
-    if (!button) {
-      button = document.createElement("button");
-      button.type = "button";
-      button.className = "theme-toggle";
-    }
-
-    // Find mobilmenuen
-    var menu = document.querySelector(".nav .center");
-
-    // Flyt altid knappen IND i menuen
-    if (menu && button.parentElement !== menu) {
-      menu.appendChild(button);
-    }
+    var button = document.createElement("button");
+    button.className = "theme-toggle";
+    button.type = "button";
 
     function updateButton() {
       var dark = root.getAttribute("data-theme") === "dark";
 
-      button.textContent = dark
-        ? "☀️ Light Mode"
-        : "🌙 Dark Mode";
-
-      button.setAttribute(
-        "aria-pressed",
-        dark ? "true" : "false"
-      );
+      button.textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
     }
 
-    // Undgå flere click events
-    if (button.dataset.themeReady !== "true") {
-      button.addEventListener("click", function () {
-        var current = root.getAttribute("data-theme");
+    button.addEventListener("click", function () {
+      var current = root.getAttribute("data-theme");
+      var next = current === "dark" ? "light" : "dark";
 
-        var next = current === "dark"
-          ? "light"
-          : "dark";
+      root.setAttribute("data-theme", next);
 
-        root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch (e) {}
 
-        try {
-          localStorage.setItem(STORAGE_KEY, next);
-        } catch (e) {}
+      updateButton();
+    });
 
-        updateButton();
-      });
+    // Placer knappen inde i navigationens menu
+    var menu = document.querySelector(".nav .center");
 
-      button.dataset.themeReady = "true";
+    if (menu) {
+      menu.appendChild(button);
     }
 
     updateButton();
