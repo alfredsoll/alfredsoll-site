@@ -217,26 +217,11 @@ html[data-theme="dark"] .slot {
 
 
 
-/* CENTRER NAVBAR-LINKS PÅ COMPUTER */
+/* Kun centrering af teksten på computer */
 @media (min-width: 769px) {
-  .nav {
-    position: fixed;
-  }
-
   .nav .center {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    width: max-content;
-    padding: 0;
-    gap: 26px;
-  }
-
-  .nav .hamburger {
-    display: none;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
   }
 }
