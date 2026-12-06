@@ -66,7 +66,7 @@ function createLogos() {
 
     // Små bølger
     var wave = Math.floor(i / 20);
-    logo.style.animationDelay = (wave * 0.07 + Math.random() * 0.12) + "s";
+    logo.style.animationDelay = -(Math.random() * 1.5) + "s";
 
     loader.appendChild(logo);
   }
