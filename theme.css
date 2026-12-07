@@ -242,7 +242,14 @@ html[data-theme="dark"] .process .step .dot {
   background: #ffffff !important;
   border-color: #ffffff !important;
 }
+/* REVIEW-PILENE – DARK MODE */
+html[data-theme="dark"] .reviews .arrow {
+  color: #ffffff !important;
+}
 
+html[data-theme="dark"] .reviews .arrow:hover {
+  color: #cccccc !important;
+}
 
 
 
