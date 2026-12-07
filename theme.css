@@ -233,20 +233,17 @@ html[data-theme="dark"] .slot {
 
 
 
+
 #page-loader {
   position: fixed;
   inset: 0;
   z-index: 999999;
   overflow: hidden;
   background: var(--theme-bg);
-
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-
-  transition:
-    opacity .45s ease,
-    visibility .45s ease;
+  transition: opacity .45s ease, visibility .45s ease;
 }
 
 #page-loader.active {
@@ -259,4 +256,43 @@ html[data-theme="dark"] .slot {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+.logo-particle {
+  position: absolute;
+  display: block;
+  width: var(--size, 35px);
+  height: var(--size, 35px);
+  background-image: url("/tools/navico.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  animation: logo-fly var(--duration, 2s) linear infinite;
+  animation-fill-mode: backwards;
+  will-change: transform, opacity;
+}
+
+@keyframes logo-fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(.65);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: var(--opacity, 1);
+  }
+
+  85% {
+    opacity: var(--opacity, 1);
+  }
+
+  100% {
+    transform:
+      translate(var(--travel-x), var(--travel-y))
+      rotate(540deg)
+      scale(1.15);
+    opacity: 0;
+  }
 }
