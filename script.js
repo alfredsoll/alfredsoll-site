@@ -52,82 +52,131 @@ if (sliderTrack) {
   shuffleChildren(sliderTrack);
 }
 
-// REVIEW SLIDER
+
+ // REVIEW SLIDER
 document.addEventListener("DOMContentLoaded", () => {
   const track = document.getElementById("track");
+  const carousel = track?.closest(".carousel");
 
-  if (!track) return;
+  if (!track || !carousel) return;
 
-  const cards = Array.from(track.querySelectorAll(".review-card"));
+  const originalCards = Array.from(
+    track.querySelectorAll(".review-card")
+  );
 
-  if (cards.length === 0) return;
+  if (originalCards.length < 2) return;
 
-  const visible = 3;
-
-  const firstClones = cards.slice(0, visible).map(c => c.cloneNode(true));
-  const lastClones = cards.slice(-visible).map(c => c.cloneNode(true));
-
-  lastClones.forEach(c => track.prepend(c));
-  firstClones.forEach(c => track.append(c));
-
-  const allCards = track.querySelectorAll(".review-card");
-
-  let cardWidth = allCards[0].offsetWidth + 26;
-  let index = visible;
+  let visible = 3;
+  let index = 0;
   let isAnimating = false;
+  let cardStep = 0;
+
+  function getVisibleCount() {
+    return window.innerWidth <= 900 ? 1 : 3;
+  }
+
+  function setupSlider() {
+    visible = getVisibleCount();
+
+    track.querySelectorAll(".clone").forEach(card => card.remove());
+
+    const firstClones = originalCards
+      .slice(0, visible)
+      .map(card => {
+        const clone = card.cloneNode(true);
+        clone.classList.add("clone");
+        return clone;
+      });
+
+    const lastClones = originalCards
+      .slice(-visible)
+      .map(card => {
+        const clone = card.cloneNode(true);
+        clone.classList.add("clone");
+        return clone;
+      });
+
+    lastClones.forEach(card => track.prepend(card));
+    firstClones.forEach(card => track.append(card));
+
+    index = visible;
+
+    const cards = track.querySelectorAll(".review-card");
+
+    if (cards.length > 1) {
+      cardStep =
+        cards[1].getBoundingClientRect().left -
+        cards[0].getBoundingClientRect().left;
+    }
+
+    setPosition(false);
+  }
 
   function setPosition(animate = true) {
-    track.style.transition = animate ? "transform 0.5s ease" : "none";
-    track.style.transform = `translateX(-${index * cardWidth}px)`;
+    track.style.transition = animate
+      ? "transform 0.5s ease"
+      : "none";
+
+    track.style.transform =
+      `translateX(-${index * cardStep}px)`;
   }
 
-  function move(dir) {
-    if (isAnimating) return;
+  function move(direction) {
+    if (isAnimating || !cardStep) return;
 
     isAnimating = true;
-    index += dir;
+    index += direction;
+
     setPosition(true);
-
-    setTimeout(() => {
-      if (index >= allCards.length - visible) {
-        index = visible;
-        setPosition(false);
-      }
-
-      if (index < visible) {
-        index = allCards.length - (visible * 2);
-        setPosition(false);
-      }
-
-      isAnimating = false;
-    }, 500);
   }
+
+  track.addEventListener("transitionend", () => {
+    const totalCards = track.querySelectorAll(".review-card").length;
+
+    if (index >= totalCards - visible) {
+      index = visible;
+      setPosition(false);
+    }
+
+    if (index < visible) {
+      index = totalCards - visible * 2;
+      setPosition(false);
+    }
+
+    isAnimating = false;
+  });
 
   window.move = move;
 
-  setPosition(false);
+  setupSlider();
+
+  let resizeTimer;
+
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+      setupSlider();
+    }, 150);
+  });
 
   // SWIPE PÅ MOBIL
   let touchStartX = 0;
   let touchStartY = 0;
 
-  track.addEventListener("touchstart", (e) => {
+  track.addEventListener("touchstart", e => {
     if (e.touches.length !== 1) return;
 
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
   }, { passive: true });
 
-  track.addEventListener("touchend", (e) => {
+  track.addEventListener("touchend", e => {
     if (!e.changedTouches.length) return;
 
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchEndY = e.changedTouches[0].clientY;
+    const diffX = e.changedTouches[0].clientX - touchStartX;
+    const diffY = e.changedTouches[0].clientY - touchStartY;
 
-    const diffX = touchEndX - touchStartX;
-    const diffY = touchEndY - touchStartY;
-
-    // Undgå at skifte review ved almindelig scrolling
     if (
       Math.abs(diffX) > 45 &&
       Math.abs(diffX) > Math.abs(diffY) * 1.3
