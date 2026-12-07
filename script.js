@@ -1,4 +1,10 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+
+// YEAR
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
 
 // NAVBAR SCROLL
 const nav = document.querySelector(".nav");
@@ -14,8 +20,9 @@ function copyText(text, elementId) {
   navigator.clipboard.writeText(text);
 
   const el = document.getElementById(elementId);
-  const original = el.textContent;
+  if (!el) return;
 
+  const original = el.textContent;
   el.textContent = "Kopieret!";
 
   setTimeout(() => {
@@ -27,9 +34,8 @@ function copyDiscord() {
   copyText("alfred_soll", "discordName");
 }
 
-
-
-const track = document.getElementById("sliderTrack");
+// SHUFFLE SLIDER
+const sliderTrack = document.getElementById("sliderTrack");
 
 function shuffleChildren(parent) {
   const nodes = Array.from(parent.children);
@@ -42,20 +48,14 @@ function shuffleChildren(parent) {
   nodes.forEach(node => parent.appendChild(node));
 }
 
-if (track) {
-  shuffleChildren(track);
+if (sliderTrack) {
+  shuffleChildren(sliderTrack);
 }
 
-
-
-
-
-
-
+// REVIEW SLIDER
 document.addEventListener("DOMContentLoaded", () => {
   const track = document.getElementById("track");
 
-  // Spring over på sider uden review-slider
   if (!track) return;
 
   const cards = Array.from(track.querySelectorAll(".review-card"));
@@ -127,6 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const diffX = touchEndX - touchStartX;
     const diffY = touchEndY - touchStartY;
 
+    // Undgå at skifte review ved almindelig scrolling
     if (
       Math.abs(diffX) > 45 &&
       Math.abs(diffX) > Math.abs(diffY) * 1.3
@@ -136,48 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
 });
 
-  window.move = move;
-
-  
-  setPosition(false);
-
-  // SWIPE PÅ MOBIL
-  let touchStartX = 0;
-  let touchStartY = 0;
-
-  track.addEventListener("touchstart", (e) => {
-    if (e.touches.length !== 1) return;
-
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  track.addEventListener("touchend", (e) => {
-    if (!e.changedTouches.length) return;
-
-    const touchEndX = e.changedTouches[0].clientX;
-    const touchEndY = e.changedTouches[0].clientY;
-
-    const diffX = touchEndX - touchStartX;
-    const diffY = touchEndY - touchStartY;
-
-    // Undgå at skifte review ved almindelig scrolling
-    if (
-      Math.abs(diffX) > 45 &&
-      Math.abs(diffX) > Math.abs(diffY) * 1.3
-    ) {
-      if (diffX < 0) {
-        move(1);  // Næste review
-      } else {
-        move(-1); // Forrige review
-      }
-    }
-  }, { passive: true });
-
-});
-
-
-
+// STARS
 const starSVG = (filled) => `
 <svg class="star ${filled ? "" : "empty"}" viewBox="0 0 24 24">
   <path d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z"/>
@@ -188,6 +148,7 @@ document.querySelectorAll(".stars").forEach(el => {
   const rating = +el.dataset.rating;
 
   let html = "";
+
   for (let i = 1; i <= 5; i++) {
     html += starSVG(i <= rating);
   }
@@ -195,8 +156,7 @@ document.querySelectorAll(".stars").forEach(el => {
   el.innerHTML = html;
 });
 
-
-
+// COUNTERS
 const counters = document.querySelectorAll("[data-count]");
 let hasAnimated = false;
 
@@ -229,10 +189,10 @@ function animateCounters() {
   hasAnimated = true;
 }
 
-// observer
+// COUNTER OBSERVER
 const resultsSection = document.querySelector(".results");
 
-if (resultsSection) {
+if (resultsSection && counters.length > 0) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -246,20 +206,20 @@ if (resultsSection) {
   observer.observe(resultsSection);
 }
 
-
-
+// BIRTHDAY POPUP
 document.addEventListener("DOMContentLoaded", () => {
-
   const popup = document.getElementById("birthdayPopup");
   const card = document.getElementById("birthdayCard");
   const reopen = document.getElementById("birthdayReopen");
 
   const today = new Date();
+
+  // Kun aktiv den 16. juni
   const isBirthday =
     today.getDate() === 16 &&
     today.getMonth() === 5;
 
-  // disable hvis ikke fødselsdag
+  // Fjern popup uden for fødselsdagen
   if (!isBirthday) {
     if (popup) popup.remove();
     if (reopen) reopen.remove();
@@ -275,7 +235,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setTimeout(() => {
       popup.style.display = "none";
-      if (reopen) reopen.style.display = "block";
+
+      if (reopen) {
+        reopen.style.display = "block";
+      }
     }, 200);
   };
 
@@ -287,26 +250,29 @@ document.addEventListener("DOMContentLoaded", () => {
     popup.style.opacity = "1";
     popup.style.pointerEvents = "auto";
 
-    if (reopen) reopen.style.display = "none";
+    if (reopen) {
+      reopen.style.display = "none";
+    }
   };
 
-  // click outside to close
-  popup.addEventListener("click", (e) => {
-    if (!card.contains(e.target)) {
-      closeBirthdayPopup();
-    }
-  });
+  // CLICK OUTSIDE TO CLOSE
+  if (popup && card) {
+    popup.addEventListener("click", (e) => {
+      if (!card.contains(e.target)) {
+        window.closeBirthdayPopup();
+      }
+    });
+  }
 
-  // ESC to close
+  // ESC TO CLOSE
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      closeBirthdayPopup();
+      window.closeBirthdayPopup();
     }
   });
-
 });
 
-
+// TOAST
 function showToast(message) {
   const toast = document.createElement("div");
   toast.className = "toast";
@@ -327,19 +293,38 @@ function showToast(message) {
   }, 2500);
 }
 
+// COPY CODE
 function copyCode(code) {
   navigator.clipboard.writeText(code);
-  showToast("📋 Du har kopieret koden – gå til Discord for at indløse den");
+
+  const el = document.getElementById("rewardBox");
+  if (!el) return;
+
+  const msg = document.createElement("div");
+  msg.className = "copy-msg";
+  msg.textContent = "📋 Du har kopieret koden – gå til Discord for at indløse den";
+
+  el.appendChild(msg);
+
+  setTimeout(() => {
+    msg.classList.add("hide");
+
+    setTimeout(() => {
+      msg.remove();
+    }, 300);
+  }, 2500);
 }
 
+// SLOT MACHINE CODE
 function slotMachineCode(finalCode, el) {
+  if (!el) return;
+
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
   let iterations = 0;
   const maxIterations = 18;
 
   const interval = setInterval(() => {
-
     const random = Array.from({ length: finalCode.length })
       .map(() => chars[Math.floor(Math.random() * chars.length)])
       .join("");
@@ -365,10 +350,10 @@ function slotMachineCode(finalCode, el) {
         </div>
       `;
     }
-
   }, 70);
 }
 
+// CHECK BIRTHDAY CODE
 window.checkCode = function () {
   const inputs = document.querySelectorAll("#codeBoxes input");
 
@@ -380,41 +365,20 @@ window.checkCode = function () {
 
   const rewardBox = document.getElementById("rewardBox");
 
+  if (!rewardBox) return;
+
   const correctCode = "HIPHURRA";
 
   if (input === correctCode) {
-
     const finalCode = "BDAY-" + Math.floor(1000 + Math.random() * 9000);
 
     slotMachineCode(finalCode, rewardBox);
-
   } else {
     rewardBox.innerHTML = "❌ Forkert kode. Prøv igen.";
   }
 };
 
-
-function copyCode(code) {
-  navigator.clipboard.writeText(code);
-
-  const el = document.getElementById("rewardBox");
-
-  const msg = document.createElement("div");
-  msg.className = "copy-msg";
-  msg.textContent = "📋 Du har kopieret koden – gå til Discord for at indløse den";
-
-  el.appendChild(msg);
-
-  setTimeout(() => {
-    msg.classList.add("hide");
-
-    setTimeout(() => {
-      msg.remove();
-    }, 300);
-  }, 2500);
-}
-
-
+// BIRTHDAY CODE INPUTS
 document.addEventListener("DOMContentLoaded", () => {
   const inputs = document.querySelectorAll("#codeBoxes input");
 
