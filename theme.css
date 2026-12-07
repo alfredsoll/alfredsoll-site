@@ -226,6 +226,14 @@ html[data-theme="dark"] .slot {
 }
 
 
+/* PROCESS LINE - DARK MODE */
+[data-theme="dark"] .process .flow-line {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+
+
 
 
 
