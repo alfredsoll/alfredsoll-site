@@ -187,6 +187,9 @@ function setupPageTransitions() {
     event.preventDefault();
 
     loader.classList.remove("loaded");
+
+    createLogos();
+    
     loader.classList.add("active");
 
     setTimeout(function () {
