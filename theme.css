@@ -250,6 +250,19 @@ html[data-theme="dark"] .reviews .arrow {
 html[data-theme="dark"] .reviews .arrow:hover {
   color: #cccccc !important;
 }
+/* REVIEWS – DARK MODE */
+html[data-theme="dark"] .reviews .review-name {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .reviews .arrow {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .reviews .arrow:hover {
+  color: #cccccc !important;
+}
+
 
 
 
