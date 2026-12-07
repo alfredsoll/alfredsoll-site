@@ -76,12 +76,13 @@ function createLogos() {
 
   // LOADER
   function hidePageLoader() {
-    var loader = document.getElementById("page-loader");
+  var loader = document.getElementById("page-loader");
 
-    if (loader) {
-      loader.classList.add("loaded");
-    }
+  if (loader) {
+    loader.classList.remove("active");
+    loader.classList.add("loaded");
   }
+}
 
   var loaderStart = Date.now();
   var minimumTime = 1500;
@@ -142,9 +143,10 @@ function createLogos() {
   }
 
   function initialize() {
-    createLogos();
-    setupTheme();
-  }
+  createLogos();
+  setupTheme();
+  setupPageTransitions();
+}
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
