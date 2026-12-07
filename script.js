@@ -50,9 +50,16 @@ if (track) {
 
 
 
+
 document.addEventListener("DOMContentLoaded", () => {
   const track = document.getElementById("track");
-  const cards = Array.from(document.querySelectorAll(".review-card"));
+
+  // Spring over på sider uden review-slider
+  if (!track) return;
+
+  const cards = Array.from(track.querySelectorAll(".review-card"));
+
+  if (cards.length === 0) return;
 
   const visible = 3;
 
@@ -65,7 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const allCards = track.querySelectorAll(".review-card");
 
   let cardWidth = allCards[0].offsetWidth + 26;
-
   let index = visible;
   let isAnimating = false;
 
@@ -75,31 +81,59 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function move(dir) {
-    if (isAnimating) return; // 🔥 STOP spam clicks
+    if (isAnimating) return;
 
     isAnimating = true;
-
     index += dir;
     setPosition(true);
 
     setTimeout(() => {
-      // reset højre side
       if (index >= allCards.length - visible) {
-        setPosition(false);
         index = visible;
         setPosition(false);
       }
 
-      // reset venstre side
       if (index < visible) {
-        setPosition(false);
         index = allCards.length - (visible * 2);
         setPosition(false);
       }
 
-      isAnimating = false; // 🔥 unlock
+      isAnimating = false;
     }, 500);
   }
+
+  window.move = move;
+
+  setPosition(false);
+
+  // SWIPE PÅ MOBIL
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  track.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  track.addEventListener("touchend", (e) => {
+    if (!e.changedTouches.length) return;
+
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
+
+    if (
+      Math.abs(diffX) > 45 &&
+      Math.abs(diffX) > Math.abs(diffY) * 1.3
+    ) {
+      move(diffX < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+});
 
   window.move = move;
 
