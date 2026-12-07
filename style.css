@@ -2002,3 +2002,124 @@ display:none;
   object-fit: cover;
   object-position: center;
 }
+
+
+
+
+/* CONTACT SECTION - CLEAN DESIGN */
+
+.contact {
+  padding: 80px 20px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1050px;
+  margin: 35px auto 0;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px 22px;
+  min-width: 0;
+  border-radius: 18px;
+  cursor: pointer;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+  transition: transform .25s ease, background .25s ease,
+              border-color .25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-4px);
+}
+
+.contact-card .icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+.contact-card .icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.contact-card .text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.contact-card .label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-muted);
+}
+
+.contact-card .value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--theme-text);
+  overflow-wrap: anywhere;
+}
+
+.contact-card .hint {
+  font-size: 11px;
+  color: var(--theme-muted);
+  margin-top: 3px;
+  opacity: .8;
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .contact .contact-card {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+}
+
+html[data-theme="dark"] .contact .contact-card .icon {
+  background: #252830;
+  color: var(--theme-text);
+}
+
+html[data-theme="dark"] .contact .contact-card .label,
+html[data-theme="dark"] .contact .contact-card .hint {
+  color: var(--theme-muted);
+}
+
+html[data-theme="dark"] .contact .contact-card .value {
+  color: var(--theme-text);
+}
+
+/* LIGHT MODE */
+html[data-theme="light"] .contact .contact-card {
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 14px;
+  }
+
+  .contact-card {
+    padding: 20px;
+  }
+}
