@@ -231,7 +231,12 @@ html[data-theme="dark"] .slot {
   background: #ffffff;
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
 }
-
+/* RESULTATER OG KONTAKT – DARK MODE */
+html[data-theme="dark"] .results .result,
+html[data-theme="dark"] .contact .contact-card {
+  background: var(--theme-surface) !important;
+  border: 1px solid var(--theme-border);
+}
 
 
 
