@@ -237,7 +237,11 @@ html[data-theme="dark"] .contact .contact-card {
   background: var(--theme-surface) !important;
   border: 1px solid var(--theme-border);
 }
-
+/* PROCESS – CIRKLER I DARK MODE */
+html[data-theme="dark"] .process .step .dot {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
 
 
 
