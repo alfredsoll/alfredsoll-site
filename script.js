@@ -41,7 +41,9 @@ function shuffleChildren(parent) {
   nodes.forEach(node => parent.appendChild(node));
 }
 
-shuffleChildren(track);
+if (track) {
+  shuffleChildren(track);
+}
 
 
 
