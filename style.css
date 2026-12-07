@@ -2123,3 +2123,27 @@ html[data-theme="light"] .contact .contact-card {
     padding: 20px;
   }
 }
+
+/* FIX: ENS PLACERING AF ALLE KONTAKTIKONER */
+
+.contact-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+}
+
+.contact-card .icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 48px !important;
+  width: 48px;
+  height: 48px;
+}
+
+.contact-card .text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
