@@ -2,6 +2,9 @@
 (function () {
   var storageKey = "alfredsoll-theme";
   var root = document.documentElement;
+  var loaderStart = Date.now();
+  var minimumTime = 1500;
+  var navigationStarted = false;
 
   // TEMA
   var savedTheme = "light";
@@ -14,79 +17,94 @@
 
   root.setAttribute("data-theme", savedTheme);
 
-  // OPRET LOGOER MED DET SAMME DOM ER KLAR
-  
+  // LOGO-ANIMATION
+  function createLogos() {
+    var loader = document.getElementById("page-loader");
+    if (!loader) return;
 
-function createLogos() {
-  var loader = document.getElementById("page-loader");
-  if (!loader) return;
+    loader.innerHTML = "";
 
-  loader.innerHTML = "";
+    var logoCount = 120;
 
-  var logoCount = 120;
+    for (var i = 0; i < logoCount; i++) {
+      var logo = document.createElement("div");
+      logo.className = "logo-particle";
 
-  for (var i = 0; i < logoCount; i++) {
-    var logo = document.createElement("div");
-    logo.className = "logo-particle";
+      var fromBottom = i % 3 === 0;
 
-    var fromBottom = i % 3 === 0;
+      if (fromBottom) {
+        logo.style.left = Math.random() * 100 + "vw";
+        logo.style.top = (85 + Math.random() * 20) + "vh";
+        logo.style.setProperty(
+          "--travel-x",
+          (20 + Math.random() * 50) + "vw"
+        );
+        logo.style.setProperty(
+          "--travel-y",
+          -(120 + Math.random() * 30) + "vh"
+        );
+        logo.style.setProperty("--trail-angle", "135deg");
+      } else {
+        logo.style.left = Math.random() * 110 + "vw";
+        logo.style.top = Math.random() * 100 + "vh";
+        logo.style.setProperty(
+          "--travel-x",
+          -(110 + Math.random() * 30) + "vw"
+        );
+        logo.style.setProperty(
+          "--travel-y",
+          (110 + Math.random() * 30) + "vh"
+        );
+        logo.style.setProperty("--trail-angle", "45deg");
+      }
 
-    // Logoer, der kommer fra bunden
-    if (fromBottom) {
-      logo.style.left = Math.random() * 100 + "vw";
-      logo.style.top = (85 + Math.random() * 20) + "vh";
-      logo.style.setProperty("--travel-x", (20 + Math.random() * 50) + "vw");
-      logo.style.setProperty("--travel-y", -(120 + Math.random() * 30) + "vh");
-      logo.style.setProperty("--trail-angle", "135deg");
-    } else {
-      // Logoer, der flyver diagonalt over skærmen
-      logo.style.left = Math.random() * 110 + "vw";
-      logo.style.top = Math.random() * 100 + "vh";
-      logo.style.setProperty("--travel-x", -(110 + Math.random() * 30) + "vw");
-      logo.style.setProperty("--travel-y", (110 + Math.random() * 30) + "vh");
-      logo.style.setProperty("--trail-angle", "45deg");
+      // Dybde og hastighed
+      var layer = i % 3;
+
+      if (layer === 0) {
+        logo.style.setProperty("--size", "20px");
+        logo.style.setProperty("--duration", "2.8s");
+        logo.style.setProperty("--opacity", "0.4");
+      } else if (layer === 1) {
+        logo.style.setProperty("--size", "36px");
+        logo.style.setProperty("--duration", "2s");
+        logo.style.setProperty("--opacity", "0.75");
+      } else {
+        logo.style.setProperty("--size", "55px");
+        logo.style.setProperty("--duration", "1.35s");
+        logo.style.setProperty("--opacity", "1");
+      }
+
+      // Forskudt start, så logoerne kommer i bølger
+      var wave = Math.floor(i / 20);
+      logo.style.animationDelay =
+        (wave * 0.035 - Math.random() * 1.5) + "s";
+
+      loader.appendChild(logo);
     }
-
-    // Tre forskellige dybdelag
-    var layer = i % 3;
-
-    if (layer === 0) {
-      logo.style.setProperty("--size", "20px");
-      logo.style.setProperty("--duration", "2.8s");
-      logo.style.setProperty("--opacity", "0.4");
-    } else if (layer === 1) {
-      logo.style.setProperty("--size", "36px");
-      logo.style.setProperty("--duration", "2s");
-      logo.style.setProperty("--opacity", "0.75");
-    } else {
-      logo.style.setProperty("--size", "55px");
-      logo.style.setProperty("--duration", "1.35s");
-      logo.style.setProperty("--opacity", "1");
-    }
-
-    // Små bølger
-    var wave = Math.floor(i / 20);
-    logo.style.animationDelay = -(Math.random() * 1.5) + "s";
-
-    loader.appendChild(logo);
   }
-}
 
+  // VIS LOADER
+  function showPageLoader() {
+    var loader = document.getElementById("page-loader");
+    if (!loader) return;
 
+    createLogos();
 
-  // LOADER
+    loader.classList.remove("loaded");
+    loader.classList.add("active");
+  }
+
+  // SKJUL LOADER
   function hidePageLoader() {
-  var loader = document.getElementById("page-loader");
+    var loader = document.getElementById("page-loader");
+    if (!loader) return;
 
-  if (loader) {
     loader.classList.remove("active");
     loader.classList.add("loaded");
   }
-}
 
-  var loaderStart = Date.now();
-  var minimumTime = 1500;
-
+  // VENT PÅ SIDENS INDLÆSNING
   function finishLoading() {
     var elapsed = Date.now() - loaderStart;
     var remaining = Math.max(0, minimumTime - elapsed);
@@ -94,7 +112,7 @@ function createLogos() {
     setTimeout(hidePageLoader, remaining);
   }
 
-  // THEME BUTTON
+  // TEMA-KNAP
   function setupTheme() {
     var nav = document.querySelector(".nav");
     if (!nav) return;
@@ -134,22 +152,77 @@ function createLogos() {
     };
 
     if (menu) {
-      menu.appendChild(button);
-    } else {
+      if (!menu.contains(button)) menu.appendChild(button);
+    } else if (!nav.contains(button)) {
       nav.appendChild(button);
     }
 
     updateButton();
   }
 
+  // GLIDENDE OVERGANG MELLEM SIDER
+  function setupPageTransitions() {
+    var loader = document.getElementById("page-loader");
+    if (!loader) return;
+
+    document.addEventListener("click", function (event) {
+      if (event.defaultPrevented) return;
+      if (event.button !== 0) return;
+      if (event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey) return;
+
+      var target = event.target;
+      var link = target && target.closest
+        ? target.closest("a")
+        : null;
+
+      if (!link) return;
+      if (link.target === "_blank") return;
+      if (link.hasAttribute("download")) return;
+
+      var href = link.getAttribute("href");
+      if (!href || href.startsWith("#")) return;
+
+      var url;
+
+      try {
+        url = new URL(href, window.location.href);
+      } catch (e) {
+        return;
+      }
+
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname &&
+          url.search === window.location.search) return;
+
+      event.preventDefault();
+
+      if (navigationStarted) return;
+      navigationStarted = true;
+
+      showPageLoader();
+
+      setTimeout(function () {
+        window.location.href = url.href;
+      }, 450);
+    });
+  }
+
+  // START
   function initialize() {
-  createLogos();
-  setupTheme();
-  setupPageTransitions();
-}
+    createLogos();
+    setupTheme();
+    setupPageTransitions();
+
+    // Vis loader ved første indlæsning
+    var loader = document.getElementById("page-loader");
+    if (loader) {
+      loader.classList.add("active");
+    }
+  }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialize);
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
   } else {
     initialize();
   }
@@ -160,40 +233,6 @@ function createLogos() {
     window.addEventListener("load", finishLoading, { once: true });
   }
 
+  // Sikkerhedsnet, hvis load-eventet ikke bliver registreret
   setTimeout(hidePageLoader, 10000);
 })();
-
-
-
-// FADE IND VED SIDESKIFT
-function setupPageTransitions() {
-  var loader = document.getElementById("page-loader");
-  if (!loader) return;
-
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest("a");
-
-    if (!link) return;
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    if (link.target === "_blank") return;
-    if (link.hasAttribute("download")) return;
-
-    var url = new URL(link.href, window.location.href);
-
-    if (url.origin !== window.location.origin) return;
-    if (url.pathname === window.location.pathname &&
-        url.hash) return;
-
-    event.preventDefault();
-
-    loader.classList.remove("loaded");
-
-    createLogos();
-    
-    loader.classList.add("active");
-
-    setTimeout(function () {
-      window.location.href = url.href;
-    }, 450);
-  });
-}
