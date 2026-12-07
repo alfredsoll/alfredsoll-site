@@ -1,9 +1,4 @@
-// YEAR
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
+document.getElementById("year").textContent = new Date().getFullYear();
 
 // NAVBAR SCROLL
 const nav = document.querySelector(".nav");
