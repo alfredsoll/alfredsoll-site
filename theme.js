@@ -160,3 +160,35 @@ function createLogos() {
 
   setTimeout(hidePageLoader, 10000);
 })();
+
+
+
+// FADE IND VED SIDESKIFT
+function setupPageTransitions() {
+  var loader = document.getElementById("page-loader");
+  if (!loader) return;
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a");
+
+    if (!link) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.target === "_blank") return;
+    if (link.hasAttribute("download")) return;
+
+    var url = new URL(link.href, window.location.href);
+
+    if (url.origin !== window.location.origin) return;
+    if (url.pathname === window.location.pathname &&
+        url.hash) return;
+
+    event.preventDefault();
+
+    loader.classList.remove("loaded");
+    loader.classList.add("active");
+
+    setTimeout(function () {
+      window.location.href = url.href;
+    }, 450);
+  });
+}
