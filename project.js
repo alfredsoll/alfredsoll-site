@@ -64,7 +64,8 @@ const projects = {
       "grafik/logo/pklogo2.png",
       "grafik/logo/shadowlogonice.png",
       "grafik/logo/sdfe.png",
-      "grafik/logo/smhosting.png"
+      "grafik/logo/smhosting.png",
+      "grafik/logo/1.png"
     ]
   },
 
