@@ -205,6 +205,7 @@ document.querySelectorAll(".stars").forEach(el => {
   el.innerHTML = html;
 });
 
+
 // COUNTERS
 const counters = document.querySelectorAll("[data-count]");
 let hasAnimated = false;
@@ -215,6 +216,8 @@ function animateCounters() {
   counters.forEach(counter => {
     const target = +counter.dataset.count;
     const hasPlus = counter.dataset.plus === "true";
+    const suffix = counter.dataset.suffix || "";
+    const hasStar = counter.dataset.star === "true";
 
     let current = 0;
 
@@ -223,12 +226,16 @@ function animateCounters() {
 
     const update = () => {
       current++;
+
       counter.textContent = current;
 
       if (current < target) {
         setTimeout(update, stepTime);
       } else {
-        counter.textContent = hasPlus ? target + "+" : target;
+        counter.textContent =
+          (hasPlus ? target + "+" : target) +
+          suffix +
+          (hasStar ? " ★" : "");
       }
     };
 
@@ -237,6 +244,24 @@ function animateCounters() {
 
   hasAnimated = true;
 }
+
+// COUNTER OBSERVER
+const resultsSection = document.querySelector(".results");
+
+if (resultsSection && counters.length > 0) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounters();
+      }
+    });
+  }, {
+    threshold: 0.4
+  });
+
+  observer.observe(resultsSection);
+}
+
 
 // COUNTER OBSERVER
 const resultsSection = document.querySelector(".results");
