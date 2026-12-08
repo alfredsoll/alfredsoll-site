@@ -280,25 +280,6 @@ if (resultsSection && counters.length > 0) {
   observer.observe(resultsSection);
 }
 
-// BIRTHDAY POPUP
-document.addEventListener("DOMContentLoaded", () => {
-  const popup = document.getElementById("birthdayPopup");
-  const card = document.getElementById("birthdayCard");
-  const reopen = document.getElementById("birthdayReopen");
-
-  const today = new Date();
-
-  // Kun aktiv den 16. juni
-  const isBirthday =
-    today.getDate() === 16 &&
-    today.getMonth() === 5;
-
-  // Fjern popup uden for fødselsdagen
-  if (!isBirthday) {
-    if (popup) popup.remove();
-    if (reopen) reopen.remove();
-    return;
-  }
 
   // CLOSE FUNCTION
   window.closeBirthdayPopup = function () {
