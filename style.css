@@ -2150,6 +2150,7 @@ html[data-theme="light"] .contact .contact-card {
 
 
 
+
 .review-top {
   display: flex;
   align-items: center;
@@ -2159,13 +2160,18 @@ html[data-theme="light"] .contact .contact-card {
 .review-top > div {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
   gap: 3px;
 }
 
-.review-name,
-.review-username {
+.review-name {
   margin: 0;
-  padding: 0;
   line-height: 1.3;
+}
+
+.review-username {
+  margin: 2px 0 0;
+  line-height: 1.3;
+  padding: 2px 8px;
 }
