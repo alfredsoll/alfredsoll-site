@@ -2147,3 +2147,25 @@ html[data-theme="light"] .contact .contact-card {
   align-items: flex-start;
   min-width: 0;
 }
+
+
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-top > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.review-name,
+.review-username {
+  margin: 0;
+  padding: 0;
+  line-height: 1.3;
+}
