@@ -231,3 +231,22 @@
   background: rgba(0,0,0,0.15);
   transform: scale(1.05);
 }
+
+/* VIS KATEGORI PÅ MOBIL */
+@media (max-width: 768px) {
+  .card .overlay {
+    opacity: 1;
+    justify-content: flex-end;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.8),
+      rgba(0, 0, 0, 0.25),
+      transparent
+    );
+  }
+
+  .card .overlay h3,
+  .card .overlay p {
+    color: #fff;
+  }
+}
