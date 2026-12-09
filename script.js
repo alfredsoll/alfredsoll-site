@@ -187,19 +187,39 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // STARS
-const starSVG = (filled) => `
-<svg class="star ${filled ? "" : "empty"}" viewBox="0 0 24 24">
-  <path d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z"/>
-</svg>
-`;
+// STARS
+const starSVG = (type, id) => {
+  const path = `
+    <path d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z"/>
+  `;
+
+  if (type === "half") {
+    return `
+      <svg class="star half" viewBox="0 0 24 24">
+        <defs>
+          <clipPath id="half-${id}">
+            <rect x="0" y="0" width="12" height="24"/>
+          </clipPath>
+        </defs>
+        <path class="star-base" d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z"/>
+        <path class="star-fill" clip-path="url(#half-${id})" d="M12 17.3l-6.18 3.7 1.64-7.03L2 9.24l7.19-.61L12 2l2.81 6.63 7.19.61-5.46 4.73 1.64 7.03z"/>
+      </svg>
+    `;
+  }
+
+  return `<svg class="star ${type === "full" ? "" : "empty"}" viewBox="0 0 24 24">${path}</svg>`;
+};
 
 document.querySelectorAll(".stars").forEach(el => {
-  const rating = +el.dataset.rating;
-
+  const rating = Number(el.dataset.rating);
   let html = "";
 
   for (let i = 1; i <= 5; i++) {
-    html += starSVG(i <= rating);
+    const type =
+      rating >= i ? "full" :
+      rating >= i - 0.5 ? "half" : "empty";
+
+    html += starSVG(type, `${i}-${Math.random().toString(36).slice(2)}`);
   }
 
   el.innerHTML = html;
