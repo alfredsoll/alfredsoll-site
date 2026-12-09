@@ -63,6 +63,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const originalCards = Array.from(
     track.querySelectorAll(".review-card")
   );
+  
+  // BLAND ANMELDELSERNE TILFÆLDIGT
+  for (let i = originalCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+  
+    [originalCards[i], originalCards[j]] =
+      [originalCards[j], originalCards[i]];
+  }
+  
+  // Opdater rækkefølgen i HTML'en
+  originalCards.forEach(card => track.appendChild(card));
 
   if (originalCards.length < 2) return;
 
