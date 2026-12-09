@@ -91,6 +91,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 4500);
   }
 
+
+  function getVisibleCount() {
+    return window.innerWidth <= 900 ? 1 : 3;
+  }
+  
   function setupSlider() {
     visible = getVisibleCount();
 
@@ -177,6 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     resizeTimer = setTimeout(() => {
       setupSlider();
+      scheduleAutoplay();
     }, 150);
   });
 
