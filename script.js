@@ -126,12 +126,11 @@ document.addEventListener("DOMContentLoaded", () => {
       firstOriginal.getBoundingClientRect().left;
 
     // Start ved originalerne med kopier på begge sider
-    offset =
-      firstOriginal.getBoundingClientRect().left -
-      firstBefore.getBoundingClientRect().left;
-
-    targetOffset = offset;
-    lastTime = 0;
+    // Start med plads til anmeldelser i venstre side
+      offset = loopWidth - cardStep * 1.5;
+      
+      targetOffset = offset;
+      lastTime = 0;
 
     track.style.transform =
       `translate3d(-${offset}px, 0, 0)`;
