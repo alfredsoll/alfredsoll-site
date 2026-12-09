@@ -54,7 +54,8 @@ if (sliderTrack) {
 
 
 
-// REVIEW SLIDER
+
+ // REVIEW SLIDER
 document.addEventListener("DOMContentLoaded", () => {
   const track = document.getElementById("track");
   const carousel = track?.closest(".carousel");
@@ -83,72 +84,57 @@ document.addEventListener("DOMContentLoaded", () => {
   let targetOffset = 0;
   let lastTime = 0;
 
-  const speed = 28; // Hastighed i pixels pr. sekund
+  const speed = 28;
 
-  // KLON ANMELDELSERNE
-  
-function setupSlider() {
-  track.querySelectorAll(".clone").forEach(card => card.remove());
+  // KLON ANMELDELSERNE TIL BEGGE SIDER
+  function setupSlider() {
+    track.querySelectorAll(".clone").forEach(card => card.remove());
 
-  track.style.transition = "none";
-  track.style.transform = "none";
+    track.style.transition = "none";
+    track.style.transform = "none";
 
-  // Kopier til venstre side – i samme rækkefølge
-  const beforeClones = originalCards.map(card => {
-    const clone = card.cloneNode(true);
-    clone.classList.add("clone");
-    return clone;
-  });
+    // Venstre kopier
+    const beforeClones = originalCards.map(card => {
+      const clone = card.cloneNode(true);
+      clone.classList.add("clone");
+      return clone;
+    });
 
-  beforeClones.reverse().forEach(clone => {
-    track.prepend(clone);
-  });
+    beforeClones.reverse().forEach(clone => {
+      track.prepend(clone);
+    });
 
-  // Kopier til højre side
-  originalCards.forEach(card => {
-    const clone = card.cloneNode(true);
-    clone.classList.add("clone");
-    track.appendChild(clone);
-  });
+    // Højre kopier
+    originalCards.forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.classList.add("clone");
+      track.appendChild(clone);
+    });
 
-  // Beregn afstandene
-  cardStep =
-    originalCards[1].getBoundingClientRect().left -
-    originalCards[0].getBoundingClientRect().left;
-
-  const trailingFirst = track.children[originalCards.length * 2];
-
-  loopWidth =
-    trailingFirst.getBoundingClientRect().left -
-    originalCards[0].getBoundingClientRect().left;
-
-  // Start med kort på både venstre og højre side
-  offset = Math.max(0, loopWidth - carousel.clientWidth);
-  offset = offset % loopWidth;
-
-  targetOffset = offset;
-
-  track.style.transform =
-    `translate3d(-${offset}px, 0, 0)`;
-}
-
-
-    const cards = Array.from(track.children);
-
-    if (cards.length < originalCards.length * 2) return;
+    // Mål afstande
+    const firstOriginal = originalCards[0];
+    const secondOriginal = originalCards[1];
+    const firstBefore = track.children[0];
+    const firstAfter = track.children[originalCards.length * 2];
 
     cardStep =
-      cards[1].getBoundingClientRect().left -
-      cards[0].getBoundingClientRect().left;
+      secondOriginal.getBoundingClientRect().left -
+      firstOriginal.getBoundingClientRect().left;
 
     loopWidth =
-      cards[originalCards.length].getBoundingClientRect().left -
-      cards[0].getBoundingClientRect().left;
+      firstAfter.getBoundingClientRect().left -
+      firstOriginal.getBoundingClientRect().left;
 
-    offset = 0;
-    targetOffset = 0;
+    // Start ved originalerne med kopier på begge sider
+    offset =
+      firstOriginal.getBoundingClientRect().left -
+      firstBefore.getBoundingClientRect().left;
 
-    track.style.transform = "translate3d(0, 0, 0)";
+    targetOffset = offset;
+    lastTime = 0;
+
+    track.style.transform =
+      `translate3d(-${offset}px, 0, 0)`;
   }
 
   // KONTINUERLIG GLIDENDE ANIMATION
@@ -159,10 +145,8 @@ function setupSlider() {
     lastTime = time;
 
     if (loopWidth > 0) {
-      // Bevæg slideren konstant mod venstre
       targetOffset += speed * delta;
 
-      // Blød bevægelse ved manuelle klik
       let difference = targetOffset - offset;
 
       if (difference > loopWidth / 2) {
@@ -173,9 +157,9 @@ function setupSlider() {
 
       offset += difference * Math.min(1, delta * 8);
 
-      // Uendeligt loop
       offset = ((offset % loopWidth) + loopWidth) % loopWidth;
-      targetOffset = ((targetOffset % loopWidth) + loopWidth) % loopWidth;
+      targetOffset =
+        ((targetOffset % loopWidth) + loopWidth) % loopWidth;
 
       track.style.transform =
         `translate3d(-${offset}px, 0, 0)`;
