@@ -1203,6 +1203,13 @@ h1 {
   fill: rgba(0,0,0,0.12) !important;
   color: rgba(0,0,0,0.12);
 }
+.star.half .star-base {
+  fill: rgba(0,0,0,0.12);
+}
+
+.star.half .star-fill {
+  fill: #ff8a1f;
+}
 /* =======================
    ARROWS FIX (REAL FIX)
 ======================= */
