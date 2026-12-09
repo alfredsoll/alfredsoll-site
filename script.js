@@ -53,7 +53,8 @@ if (sliderTrack) {
 }
 
 
- // REVIEW SLIDER
+
+// REVIEW SLIDER
 document.addEventListener("DOMContentLoaded", () => {
   const track = document.getElementById("track");
   const carousel = track?.closest(".carousel");
@@ -63,128 +64,99 @@ document.addEventListener("DOMContentLoaded", () => {
   const originalCards = Array.from(
     track.querySelectorAll(".review-card")
   );
-  
-  // BLAND ANMELDELSERNE TILFÆLDIGT
-  for (let i = originalCards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-  
-    [originalCards[i], originalCards[j]] =
-      [originalCards[j], originalCards[i]];
-  }
-  
-  // Opdater rækkefølgen i HTML'en
-  originalCards.forEach(card => track.appendChild(card));
 
   if (originalCards.length < 2) return;
 
-  let visible = 3;
-  let index = 0;
-  let isAnimating = false;
+  // BLAND ANMELDELSERNE TILFÆLDIGT
+  for (let i = originalCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [originalCards[i], originalCards[j]] =
+      [originalCards[j], originalCards[i]];
+  }
+
+  originalCards.forEach(card => track.appendChild(card));
+
   let cardStep = 0;
-  let autoplayTimer;
-  
-  function scheduleAutoplay() {
-    clearTimeout(autoplayTimer);
-  
-    autoplayTimer = setTimeout(() => {
-      move(1);
-    }, 4500);
-  }
+  let loopWidth = 0;
+  let offset = 0;
+  let targetOffset = 0;
+  let lastTime = 0;
 
+  const speed = 28; // Hastighed i pixels pr. sekund
 
-  function getVisibleCount() {
-    return window.innerWidth <= 900 ? 1 : 3;
-  }
-  
+  // KLON ANMELDELSERNE
   function setupSlider() {
-    visible = getVisibleCount();
-
     track.querySelectorAll(".clone").forEach(card => card.remove());
 
-    const firstClones = originalCards
-      .slice(0, visible)
-      .map(card => {
-        const clone = card.cloneNode(true);
-        clone.classList.add("clone");
-        return clone;
-      });
+    track.style.transition = "none";
+    track.style.transform = "none";
 
-    const lastClones = originalCards
-      .slice(-visible)
-      .map(card => {
-        const clone = card.cloneNode(true);
-        clone.classList.add("clone");
-        return clone;
-      });
+    originalCards.forEach(card => {
+      const clone = card.cloneNode(true);
+      clone.classList.add("clone");
+      track.appendChild(clone);
+    });
 
-    lastClones.forEach(card => track.prepend(card));
-    firstClones.forEach(card => track.append(card));
+    const cards = Array.from(track.children);
 
-    index = visible;
+    if (cards.length < originalCards.length * 2) return;
 
-    const cards = track.querySelectorAll(".review-card");
+    cardStep =
+      cards[1].getBoundingClientRect().left -
+      cards[0].getBoundingClientRect().left;
 
-    if (cards.length > 1) {
-      cardStep =
-        cards[1].getBoundingClientRect().left -
-        cards[0].getBoundingClientRect().left;
+    loopWidth =
+      cards[originalCards.length].getBoundingClientRect().left -
+      cards[0].getBoundingClientRect().left;
+
+    offset = 0;
+    targetOffset = 0;
+
+    track.style.transform = "translate3d(0, 0, 0)";
+  }
+
+  // KONTINUERLIG GLIDENDE ANIMATION
+  function animate(time) {
+    if (!lastTime) lastTime = time;
+
+    const delta = Math.min((time - lastTime) / 1000, 0.05);
+    lastTime = time;
+
+    if (loopWidth > 0) {
+      // Bevæg slideren konstant mod venstre
+      targetOffset += speed * delta;
+
+      // Blød bevægelse ved manuelle klik
+      let difference = targetOffset - offset;
+
+      if (difference > loopWidth / 2) {
+        difference -= loopWidth;
+      } else if (difference < -loopWidth / 2) {
+        difference += loopWidth;
+      }
+
+      offset += difference * Math.min(1, delta * 8);
+
+      // Uendeligt loop
+      offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+      targetOffset = ((targetOffset % loopWidth) + loopWidth) % loopWidth;
+
+      track.style.transform =
+        `translate3d(-${offset}px, 0, 0)`;
     }
 
-    setPosition(false);
+    requestAnimationFrame(animate);
   }
 
-  function setPosition(animate = true) {
-    track.style.transition = animate
-      ? "transform 0.5s ease"
-      : "none";
-
-    track.style.transform =
-      `translateX(-${index * cardStep}px)`;
-  }
-
+  // PILENE
   function move(direction) {
-    if (isAnimating || !cardStep) return;
-  
-    clearTimeout(autoplayTimer);
-  
-    isAnimating = true;
-    index += direction;
-  
-    setPosition(true);
+    if (!cardStep || !loopWidth) return;
+
+    targetOffset += cardStep * direction;
   }
-
-  track.addEventListener("transitionend", () => {
-  const totalCards = track.querySelectorAll(".review-card").length;
-
-  if (index >= totalCards - visible) {
-    index = visible;
-    setPosition(false);
-  }
-
-  if (index < visible) {
-    index = totalCards - visible * 2;
-    setPosition(false);
-  }
-
-  isAnimating = false;
-  scheduleAutoplay();
-});
 
   window.move = move;
-
-  setupSlider();
-  scheduleAutoplay();
-
-  let resizeTimer;
-
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-
-    resizeTimer = setTimeout(() => {
-      setupSlider();
-      scheduleAutoplay();
-    }, 150);
-  });
 
   // SWIPE PÅ MOBIL
   let touchStartX = 0;
@@ -210,7 +182,23 @@ document.addEventListener("DOMContentLoaded", () => {
       move(diffX < 0 ? 1 : -1);
     }
   }, { passive: true });
+
+  // START
+  setupSlider();
+  requestAnimationFrame(animate);
+
+  // TILPAS VED RESIZE
+  let resizeTimer;
+
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+      setupSlider();
+    }, 200);
+  });
 });
+
 
 // STARS
 // STARS
