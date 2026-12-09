@@ -86,17 +86,52 @@ document.addEventListener("DOMContentLoaded", () => {
   const speed = 28; // Hastighed i pixels pr. sekund
 
   // KLON ANMELDELSERNE
-  function setupSlider() {
-    track.querySelectorAll(".clone").forEach(card => card.remove());
+  
+function setupSlider() {
+  track.querySelectorAll(".clone").forEach(card => card.remove());
 
-    track.style.transition = "none";
-    track.style.transform = "none";
+  track.style.transition = "none";
+  track.style.transform = "none";
 
-    originalCards.forEach(card => {
-      const clone = card.cloneNode(true);
-      clone.classList.add("clone");
-      track.appendChild(clone);
-    });
+  // Kopier til venstre side – i samme rækkefølge
+  const beforeClones = originalCards.map(card => {
+    const clone = card.cloneNode(true);
+    clone.classList.add("clone");
+    return clone;
+  });
+
+  beforeClones.reverse().forEach(clone => {
+    track.prepend(clone);
+  });
+
+  // Kopier til højre side
+  originalCards.forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.classList.add("clone");
+    track.appendChild(clone);
+  });
+
+  // Beregn afstandene
+  cardStep =
+    originalCards[1].getBoundingClientRect().left -
+    originalCards[0].getBoundingClientRect().left;
+
+  const trailingFirst = track.children[originalCards.length * 2];
+
+  loopWidth =
+    trailingFirst.getBoundingClientRect().left -
+    originalCards[0].getBoundingClientRect().left;
+
+  // Start med kort på både venstre og højre side
+  offset = Math.max(0, loopWidth - carousel.clientWidth);
+  offset = offset % loopWidth;
+
+  targetOffset = offset;
+
+  track.style.transform =
+    `translate3d(-${offset}px, 0, 0)`;
+}
+
 
     const cards = Array.from(track.children);
 
