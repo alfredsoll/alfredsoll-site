@@ -81,9 +81,14 @@ document.addEventListener("DOMContentLoaded", () => {
   let index = 0;
   let isAnimating = false;
   let cardStep = 0;
-
-  function getVisibleCount() {
-    return window.innerWidth <= 900 ? 1 : 3;
+  let autoplayTimer;
+  
+  function scheduleAutoplay() {
+    clearTimeout(autoplayTimer);
+  
+    autoplayTimer = setTimeout(() => {
+      move(1);
+    }, 4500);
   }
 
   function setupSlider() {
@@ -134,32 +139,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function move(direction) {
     if (isAnimating || !cardStep) return;
-
+  
+    clearTimeout(autoplayTimer);
+  
     isAnimating = true;
     index += direction;
-
+  
     setPosition(true);
   }
 
   track.addEventListener("transitionend", () => {
-    const totalCards = track.querySelectorAll(".review-card").length;
+  const totalCards = track.querySelectorAll(".review-card").length;
 
-    if (index >= totalCards - visible) {
-      index = visible;
-      setPosition(false);
-    }
+  if (index >= totalCards - visible) {
+    index = visible;
+    setPosition(false);
+  }
 
-    if (index < visible) {
-      index = totalCards - visible * 2;
-      setPosition(false);
-    }
+  if (index < visible) {
+    index = totalCards - visible * 2;
+    setPosition(false);
+  }
 
-    isAnimating = false;
-  });
+  isAnimating = false;
+  scheduleAutoplay();
+});
 
   window.move = move;
 
   setupSlider();
+  scheduleAutoplay();
 
   let resizeTimer;
 
